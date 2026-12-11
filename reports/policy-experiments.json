@@ -1,0 +1,2449 @@
+{
+  "extractor": "fixture",
+  "python": "3.14.4",
+  "policy_version": "admissions-and-or-v1",
+  "extraction_config": {
+    "parser": "html-blocks-v2/captions/bs4-html.parser/NFC-whitespace/policy-uncovered-v1",
+    "prompt": "admissions-explicit-grounding-v1",
+    "schema_id": "admissions-five-kinds-v1",
+    "model": "policy-fixture-v1",
+    "settings": "explicit-grammar;single-attempt"
+  },
+  "description": "Synthetic fixture-mode experiment; no general extraction accuracy, cost or patentability claim",
+  "response_protocol": "Deterministic fixture responses",
+  "extraction": [
+    {
+      "mode": "full",
+      "extractor_calls": 62,
+      "steps": [
+        {
+          "fixture": "vellore-70",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 97.62
+        },
+        {
+          "fixture": "chennai-70",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.071
+        },
+        {
+          "fixture": "vellore-75",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.121
+        },
+        {
+          "fixture": "vellore-move",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.135
+        },
+        {
+          "fixture": "vellore-unrelated",
+          "extractor_calls": 6,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.062
+        },
+        {
+          "fixture": "heading-vellore",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.562
+        },
+        {
+          "fixture": "heading-chennai",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.566
+        },
+        {
+          "fixture": "table-2027",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.586
+        },
+        {
+          "fixture": "table-2028",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.107
+        },
+        {
+          "fixture": "duplicate-context",
+          "extractor_calls": 2,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.881
+        },
+        {
+          "fixture": "second-70",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.804
+        },
+        {
+          "fixture": "vellore-no-score",
+          "extractor_calls": 4,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.131
+        },
+        {
+          "fixture": "support-removed",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.475
+        },
+        {
+          "fixture": "conflicting-75",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.874
+        },
+        {
+          "fixture": "conflict-removed",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.04
+        },
+        {
+          "fixture": "trichy-missing",
+          "extractor_calls": 4,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.636
+        },
+        {
+          "fixture": "trichy-documents",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 6.015
+        },
+        {
+          "fixture": "unsupported-table",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.008
+        },
+        {
+          "fixture": "ambiguous-scope",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.664
+        },
+        {
+          "fixture": "failure",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": true,
+          "elapsed_ms": 2.535
+        },
+        {
+          "fixture": "vellore-retry",
+          "extractor_calls": 12,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": true,
+          "elapsed_ms": 10.1
+        }
+      ],
+      "stale_claims": 0,
+      "missing_claims": 0,
+      "wrongly_scoped_claims": 0,
+      "wrong_revision_evidence": 0,
+      "elapsed_ms": 177.993,
+      "provider_reported_usage": null
+    },
+    {
+      "mode": "text",
+      "extractor_calls": 12,
+      "steps": [
+        {
+          "fixture": "vellore-70",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.672
+        },
+        {
+          "fixture": "chennai-70",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.369
+        },
+        {
+          "fixture": "vellore-75",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.802
+        },
+        {
+          "fixture": "vellore-move",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.395
+        },
+        {
+          "fixture": "vellore-unrelated",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.349
+        },
+        {
+          "fixture": "heading-vellore",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.267
+        },
+        {
+          "fixture": "heading-chennai",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.028
+        },
+        {
+          "fixture": "table-2027",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 5,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.674
+        },
+        {
+          "fixture": "table-2028",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 6,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.109
+        },
+        {
+          "fixture": "duplicate-context",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 6,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.296
+        },
+        {
+          "fixture": "second-70",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 6,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.802
+        },
+        {
+          "fixture": "vellore-no-score",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 6,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.755
+        },
+        {
+          "fixture": "support-removed",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 7,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.032
+        },
+        {
+          "fixture": "conflicting-75",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 7,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.075
+        },
+        {
+          "fixture": "conflict-removed",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 7,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 1.831
+        },
+        {
+          "fixture": "trichy-missing",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 11,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.174
+        },
+        {
+          "fixture": "trichy-documents",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 12,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.501
+        },
+        {
+          "fixture": "unsupported-table",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 12,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.401
+        },
+        {
+          "fixture": "ambiguous-scope",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 12,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.621
+        },
+        {
+          "fixture": "failure",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 12,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": true,
+          "elapsed_ms": 2.97
+        },
+        {
+          "fixture": "vellore-retry",
+          "extractor_calls": 2,
+          "stale_claims": 0,
+          "missing_claims": 11,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": true,
+          "elapsed_ms": 6.803
+        }
+      ],
+      "stale_claims": 0,
+      "missing_claims": 150,
+      "wrongly_scoped_claims": 0,
+      "wrong_revision_evidence": 0,
+      "elapsed_ms": 71.926,
+      "provider_reported_usage": null
+    },
+    {
+      "mode": "context",
+      "extractor_calls": 24,
+      "steps": [
+        {
+          "fixture": "vellore-70",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.398
+        },
+        {
+          "fixture": "chennai-70",
+          "extractor_calls": 5,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.323
+        },
+        {
+          "fixture": "vellore-75",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.748
+        },
+        {
+          "fixture": "vellore-move",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.224
+        },
+        {
+          "fixture": "vellore-unrelated",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.513
+        },
+        {
+          "fixture": "heading-vellore",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.648
+        },
+        {
+          "fixture": "heading-chennai",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.664
+        },
+        {
+          "fixture": "table-2027",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.645
+        },
+        {
+          "fixture": "table-2028",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 3.867
+        },
+        {
+          "fixture": "duplicate-context",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.6
+        },
+        {
+          "fixture": "second-70",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.766
+        },
+        {
+          "fixture": "vellore-no-score",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 4.049
+        },
+        {
+          "fixture": "support-removed",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 1.938
+        },
+        {
+          "fixture": "conflicting-75",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.552
+        },
+        {
+          "fixture": "conflict-removed",
+          "extractor_calls": 0,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.099
+        },
+        {
+          "fixture": "trichy-missing",
+          "extractor_calls": 4,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.618
+        },
+        {
+          "fixture": "trichy-documents",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 5.083
+        },
+        {
+          "fixture": "unsupported-table",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.872
+        },
+        {
+          "fixture": "ambiguous-scope",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": null,
+          "elapsed_ms": 2.491
+        },
+        {
+          "fixture": "failure",
+          "extractor_calls": 1,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": true,
+          "elapsed_ms": 3.261
+        },
+        {
+          "fixture": "vellore-retry",
+          "extractor_calls": 2,
+          "stale_claims": 0,
+          "missing_claims": 0,
+          "wrongly_scoped_claims": 0,
+          "wrong_revision_evidence": 0,
+          "failure_preserved_publication": true,
+          "elapsed_ms": 7.385
+        }
+      ],
+      "stale_claims": 0,
+      "missing_claims": 0,
+      "wrongly_scoped_claims": 0,
+      "wrong_revision_evidence": 0,
+      "elapsed_ms": 82.744,
+      "provider_reported_usage": null
+    }
+  ],
+  "decision_recomputation": {
+    "cohort": 500,
+    "full_profiles_evaluated": 500,
+    "dependency_profiles_evaluated": 1,
+    "decision_and_citation_agreement": 500,
+    "full_elapsed_ms": 57.09,
+    "dependency_elapsed_ms": 0.802,
+    "description": "Evaluation core only; excludes persistence and proof generation for both strategies"
+  },
+  "full_refresh_references": {
+    "shared-impact": {
+      "decisions": {
+        "v-000": "ineligible",
+        "v-001": "ineligible",
+        "v-002": "ineligible",
+        "v-003": "ineligible",
+        "v-004": "ineligible",
+        "v-005": "ineligible",
+        "v-006": "ineligible",
+        "v-007": "ineligible",
+        "v-008": "ineligible",
+        "v-009": "ineligible",
+        "v-010": "ineligible",
+        "v-011": "ineligible",
+        "v-012": "ineligible",
+        "v-013": "ineligible",
+        "v-014": "ineligible",
+        "v-015": "ineligible",
+        "v-016": "ineligible",
+        "v-017": "ineligible",
+        "v-018": "ineligible",
+        "v-019": "ineligible",
+        "c-000": "eligible",
+        "c-001": "eligible",
+        "c-002": "eligible",
+        "c-003": "eligible",
+        "c-004": "eligible",
+        "c-005": "eligible",
+        "c-006": "eligible",
+        "c-007": "eligible",
+        "c-008": "eligible",
+        "c-009": "eligible",
+        "c-010": "eligible",
+        "c-011": "eligible",
+        "c-012": "eligible",
+        "c-013": "eligible",
+        "c-014": "eligible",
+        "c-015": "eligible",
+        "c-016": "eligible",
+        "c-017": "eligible",
+        "c-018": "eligible",
+        "c-019": "eligible",
+        "c-020": "eligible",
+        "c-021": "eligible",
+        "c-022": "eligible",
+        "c-023": "eligible",
+        "c-024": "eligible",
+        "c-025": "eligible",
+        "c-026": "eligible",
+        "c-027": "eligible",
+        "c-028": "eligible",
+        "c-029": "eligible",
+        "c-030": "eligible",
+        "c-031": "eligible",
+        "c-032": "eligible",
+        "c-033": "eligible",
+        "c-034": "eligible",
+        "c-035": "eligible",
+        "c-036": "eligible",
+        "c-037": "eligible",
+        "c-038": "eligible",
+        "c-039": "eligible",
+        "c-040": "eligible",
+        "c-041": "eligible",
+        "c-042": "eligible",
+        "c-043": "eligible",
+        "c-044": "eligible",
+        "c-045": "eligible",
+        "c-046": "eligible",
+        "c-047": "eligible",
+        "c-048": "eligible",
+        "c-049": "eligible",
+        "c-050": "eligible",
+        "c-051": "eligible",
+        "c-052": "eligible",
+        "c-053": "eligible",
+        "c-054": "eligible",
+        "c-055": "eligible",
+        "c-056": "eligible",
+        "c-057": "eligible",
+        "c-058": "eligible",
+        "c-059": "eligible",
+        "c-060": "eligible",
+        "c-061": "eligible",
+        "c-062": "eligible",
+        "c-063": "eligible",
+        "c-064": "eligible",
+        "c-065": "eligible",
+        "c-066": "eligible",
+        "c-067": "eligible",
+        "c-068": "eligible",
+        "c-069": "eligible",
+        "c-070": "eligible",
+        "c-071": "eligible",
+        "c-072": "eligible",
+        "c-073": "eligible",
+        "c-074": "eligible",
+        "c-075": "eligible",
+        "c-076": "eligible",
+        "c-077": "eligible",
+        "c-078": "eligible",
+        "c-079": "eligible",
+        "c-080": "eligible",
+        "c-081": "eligible",
+        "c-082": "eligible",
+        "c-083": "eligible",
+        "c-084": "eligible",
+        "c-085": "eligible",
+        "c-086": "eligible",
+        "c-087": "eligible",
+        "c-088": "eligible",
+        "c-089": "eligible",
+        "c-090": "eligible",
+        "c-091": "eligible",
+        "c-092": "eligible",
+        "c-093": "eligible",
+        "c-094": "eligible",
+        "c-095": "eligible",
+        "c-096": "eligible",
+        "c-097": "eligible",
+        "c-098": "eligible",
+        "c-099": "eligible"
+      },
+      "calls": 10,
+      "preparation_calls": 10,
+      "stale_claims": 0,
+      "missing_claims": 0,
+      "proofs_checked": 120,
+      "elapsed_ms": 966.301
+    },
+    "little-sharing": {
+      "decisions": {
+        "independent-00": "ineligible",
+        "independent-01": "ineligible",
+        "independent-02": "ineligible",
+        "independent-03": "ineligible",
+        "independent-04": "ineligible",
+        "independent-05": "ineligible",
+        "independent-06": "ineligible",
+        "independent-07": "ineligible",
+        "independent-08": "ineligible",
+        "independent-09": "ineligible",
+        "independent-10": "ineligible",
+        "independent-11": "ineligible"
+      },
+      "calls": 60,
+      "preparation_calls": 60,
+      "stale_claims": 0,
+      "missing_claims": 0,
+      "proofs_checked": 12,
+      "elapsed_ms": 461.748
+    },
+    "context-and-conflict": {
+      "decisions": {
+        "vellore-conflict": "needs_review",
+        "intake-context-0": "eligible",
+        "intake-context-1": "eligible",
+        "intake-context-2": "eligible",
+        "intake-context-3": "eligible",
+        "intake-context-4": "eligible",
+        "intake-context-5": "eligible",
+        "intake-context-6": "eligible",
+        "intake-context-7": "eligible",
+        "intake-context-8": "eligible",
+        "intake-context-9": "eligible",
+        "intake-context-10": "eligible",
+        "intake-context-11": "eligible",
+        "intake-context-12": "eligible",
+        "intake-context-13": "eligible",
+        "intake-context-14": "eligible",
+        "intake-context-15": "eligible",
+        "intake-context-16": "eligible",
+        "intake-context-17": "eligible",
+        "intake-context-18": "eligible",
+        "intake-context-19": "eligible"
+      },
+      "calls": 11,
+      "preparation_calls": 10,
+      "stale_claims": 0,
+      "missing_claims": 0,
+      "proofs_checked": 20,
+      "elapsed_ms": 264.602
+    },
+    "failed-extraction": {
+      "decisions": {
+        "vellore-72": "needs_review"
+      },
+      "calls": 7,
+      "preparation_calls": 5,
+      "stale_claims": 0,
+      "missing_claims": 0,
+      "proofs_checked": 0,
+      "elapsed_ms": 11.923
+    }
+  },
+  "budget_comparisons": [
+    {
+      "workload": "shared-impact",
+      "budget": 0,
+      "strategy": "source_order",
+      "cohort": 120,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 43.251,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 0,
+      "strategy": "largest_cohort",
+      "cohort": 120,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 44.376,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 0,
+      "strategy": "adaptive",
+      "cohort": 120,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 38.255,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 1,
+      "strategy": "source_order",
+      "cohort": 120,
+      "calls_spent": 1,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 118.871,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 1,
+      "strategy": "largest_cohort",
+      "cohort": 120,
+      "calls_spent": 1,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 136.596,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 1,
+      "strategy": "adaptive",
+      "cohort": 120,
+      "calls_spent": 1,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 100,
+      "preparation_calls": 10,
+      "elapsed_ms": 607.898,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 2,
+      "strategy": "source_order",
+      "cohort": 120,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 214.695,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 2,
+      "strategy": "largest_cohort",
+      "cohort": 120,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 120,
+      "preparation_calls": 10,
+      "elapsed_ms": 198.435,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 2,
+      "strategy": "adaptive",
+      "cohort": 120,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 100,
+      "preparation_calls": 10,
+      "elapsed_ms": 1048.983,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 3,
+      "strategy": "source_order",
+      "cohort": 120,
+      "calls_spent": 3,
+      "finalized_correct": 100,
+      "incorrect_finalized": 0,
+      "pending": 20,
+      "preparation_calls": 10,
+      "elapsed_ms": 1750.907,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        },
+        {
+          "text": "Required documents: Transcript; Portfolio.",
+          "affected": 100,
+          "score": 100.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 3,
+      "strategy": "largest_cohort",
+      "cohort": 120,
+      "calls_spent": 3,
+      "finalized_correct": 100,
+      "incorrect_finalized": 0,
+      "pending": 20,
+      "preparation_calls": 10,
+      "elapsed_ms": 1768.284,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        },
+        {
+          "text": "Required documents: Transcript; Portfolio.",
+          "affected": 100,
+          "score": 100.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 3,
+      "strategy": "adaptive",
+      "cohort": 120,
+      "calls_spent": 3,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 100,
+      "preparation_calls": 10,
+      "elapsed_ms": 1412.697,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 4,
+      "strategy": "source_order",
+      "cohort": 120,
+      "calls_spent": 4,
+      "finalized_correct": 120,
+      "incorrect_finalized": 0,
+      "pending": 0,
+      "preparation_calls": 10,
+      "elapsed_ms": 3646.304,
+      "stop_reason": "all_decisions_settled",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        },
+        {
+          "text": "Required documents: Transcript; Portfolio.",
+          "affected": 100,
+          "score": 100.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 4,
+      "strategy": "largest_cohort",
+      "cohort": 120,
+      "calls_spent": 4,
+      "finalized_correct": 120,
+      "incorrect_finalized": 0,
+      "pending": 0,
+      "preparation_calls": 10,
+      "elapsed_ms": 3561.054,
+      "stop_reason": "all_decisions_settled",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        },
+        {
+          "text": "Required documents: Transcript; Portfolio.",
+          "affected": 100,
+          "score": 100.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "shared-impact",
+      "budget": 4,
+      "strategy": "adaptive",
+      "cohort": 120,
+      "calls_spent": 4,
+      "finalized_correct": 120,
+      "incorrect_finalized": 0,
+      "pending": 0,
+      "preparation_calls": 10,
+      "elapsed_ms": 3159.939,
+      "stop_reason": "all_decisions_settled",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 100,
+          "score": 11.11111111,
+          "status": "verified"
+        },
+        {
+          "text": "Application deadline: 2027-07-15.",
+          "affected": 100,
+          "score": 25.0,
+          "status": "verified"
+        },
+        {
+          "text": "Required documents: Transcript; Portfolio.",
+          "affected": 100,
+          "score": 100.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 0,
+      "strategy": "source_order",
+      "cohort": 12,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 12,
+      "preparation_calls": 60,
+      "elapsed_ms": 34.96,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 0,
+      "strategy": "largest_cohort",
+      "cohort": 12,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 12,
+      "preparation_calls": 60,
+      "elapsed_ms": 37.696,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 0,
+      "strategy": "adaptive",
+      "cohort": 12,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 12,
+      "preparation_calls": 60,
+      "elapsed_ms": 35.633,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 1,
+      "strategy": "source_order",
+      "cohort": 12,
+      "calls_spent": 1,
+      "finalized_correct": 1,
+      "incorrect_finalized": 0,
+      "pending": 11,
+      "preparation_calls": 60,
+      "elapsed_ms": 148.06,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 1,
+      "strategy": "largest_cohort",
+      "cohort": 12,
+      "calls_spent": 1,
+      "finalized_correct": 1,
+      "incorrect_finalized": 0,
+      "pending": 11,
+      "preparation_calls": 60,
+      "elapsed_ms": 153.06,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 1,
+      "strategy": "adaptive",
+      "cohort": 12,
+      "calls_spent": 1,
+      "finalized_correct": 1,
+      "incorrect_finalized": 0,
+      "pending": 11,
+      "preparation_calls": 60,
+      "elapsed_ms": 148.634,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 2,
+      "strategy": "source_order",
+      "cohort": 12,
+      "calls_spent": 2,
+      "finalized_correct": 2,
+      "incorrect_finalized": 0,
+      "pending": 10,
+      "preparation_calls": 60,
+      "elapsed_ms": 338.211,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 2,
+      "strategy": "largest_cohort",
+      "cohort": 12,
+      "calls_spent": 2,
+      "finalized_correct": 2,
+      "incorrect_finalized": 0,
+      "pending": 10,
+      "preparation_calls": 60,
+      "elapsed_ms": 325.264,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 2,
+      "strategy": "adaptive",
+      "cohort": 12,
+      "calls_spent": 2,
+      "finalized_correct": 2,
+      "incorrect_finalized": 0,
+      "pending": 10,
+      "preparation_calls": 60,
+      "elapsed_ms": 341.463,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 3,
+      "strategy": "source_order",
+      "cohort": 12,
+      "calls_spent": 3,
+      "finalized_correct": 3,
+      "incorrect_finalized": 0,
+      "pending": 9,
+      "preparation_calls": 60,
+      "elapsed_ms": 630.671,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 3,
+      "strategy": "largest_cohort",
+      "cohort": 12,
+      "calls_spent": 3,
+      "finalized_correct": 3,
+      "incorrect_finalized": 0,
+      "pending": 9,
+      "preparation_calls": 60,
+      "elapsed_ms": 593.037,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 3,
+      "strategy": "adaptive",
+      "cohort": 12,
+      "calls_spent": 3,
+      "finalized_correct": 3,
+      "incorrect_finalized": 0,
+      "pending": 9,
+      "preparation_calls": 60,
+      "elapsed_ms": 590.162,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 4,
+      "strategy": "source_order",
+      "cohort": 12,
+      "calls_spent": 4,
+      "finalized_correct": 4,
+      "incorrect_finalized": 0,
+      "pending": 8,
+      "preparation_calls": 60,
+      "elapsed_ms": 925.42,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 4,
+      "strategy": "largest_cohort",
+      "cohort": 12,
+      "calls_spent": 4,
+      "finalized_correct": 4,
+      "incorrect_finalized": 0,
+      "pending": 8,
+      "preparation_calls": 60,
+      "elapsed_ms": 957.813,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "little-sharing",
+      "budget": 4,
+      "strategy": "adaptive",
+      "cohort": 12,
+      "calls_spent": 4,
+      "finalized_correct": 4,
+      "incorrect_finalized": 0,
+      "pending": 8,
+      "preparation_calls": 60,
+      "elapsed_ms": 1119.782,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 0,
+      "strategy": "source_order",
+      "cohort": 21,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 21,
+      "preparation_calls": 10,
+      "elapsed_ms": 15.861,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 0,
+      "strategy": "largest_cohort",
+      "cohort": 21,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 21,
+      "preparation_calls": 10,
+      "elapsed_ms": 12.688,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 0,
+      "strategy": "adaptive",
+      "cohort": 21,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 21,
+      "preparation_calls": 10,
+      "elapsed_ms": 12.062,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 1,
+      "strategy": "source_order",
+      "cohort": 21,
+      "calls_spent": 1,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 21,
+      "preparation_calls": 10,
+      "elapsed_ms": 40.102,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 1,
+      "strategy": "largest_cohort",
+      "cohort": 21,
+      "calls_spent": 1,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 446.936,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 1,
+      "strategy": "adaptive",
+      "cohort": 21,
+      "calls_spent": 1,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 493.341,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 2,
+      "strategy": "source_order",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 464.154,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 2,
+      "strategy": "largest_cohort",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 759.181,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 2,
+      "strategy": "adaptive",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 725.331,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 3,
+      "strategy": "source_order",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 484.223,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 3,
+      "strategy": "largest_cohort",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 743.975,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 3,
+      "strategy": "adaptive",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 784.936,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 4,
+      "strategy": "source_order",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 468.407,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        },
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 4,
+      "strategy": "largest_cohort",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 843.796,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "context-and-conflict",
+      "budget": 4,
+      "strategy": "adaptive",
+      "cohort": 21,
+      "calls_spent": 2,
+      "finalized_correct": 20,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 10,
+      "elapsed_ms": 865.269,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "70%",
+          "affected": 20,
+          "score": 20.0,
+          "status": "verified"
+        },
+        {
+          "text": "Minimum score: 75%.",
+          "affected": 1,
+          "score": 1.0,
+          "status": "verified"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 0,
+      "strategy": "source_order",
+      "cohort": 1,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 7.026,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 0,
+      "strategy": "largest_cohort",
+      "cohort": 1,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 7.152,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 0,
+      "strategy": "adaptive",
+      "cohort": 1,
+      "calls_spent": 0,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 5.32,
+      "stop_reason": "budget_used",
+      "selected_units": [],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 1,
+      "strategy": "source_order",
+      "cohort": 1,
+      "calls_spent": 1,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 14.642,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 1,
+      "strategy": "largest_cohort",
+      "cohort": 1,
+      "calls_spent": 1,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 10.532,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 1,
+      "strategy": "adaptive",
+      "cohort": 1,
+      "calls_spent": 1,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 9.939,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 2,
+      "strategy": "source_order",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 16.38,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 2,
+      "strategy": "largest_cohort",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 22.074,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 2,
+      "strategy": "adaptive",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 16.286,
+      "stop_reason": "budget_used",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 3,
+      "strategy": "source_order",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 16.231,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 3,
+      "strategy": "largest_cohort",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 15.939,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 3,
+      "strategy": "adaptive",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 15.798,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 4,
+      "strategy": "source_order",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 15.909,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 4,
+      "strategy": "largest_cohort",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 15.748,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    },
+    {
+      "workload": "failed-extraction",
+      "budget": 4,
+      "strategy": "adaptive",
+      "cohort": 1,
+      "calls_spent": 2,
+      "finalized_correct": 0,
+      "incorrect_finalized": 0,
+      "pending": 1,
+      "preparation_calls": 5,
+      "elapsed_ms": 15.66,
+      "stop_reason": "eligible_work_exhausted",
+      "selected_units": [
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        },
+        {
+          "text": "Minimum score: 75% [FAIL_ALWAYS].",
+          "affected": 1,
+          "score": 1.0,
+          "status": "failed"
+        }
+      ],
+      "provider_reported_usage": null
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+[
+  {
+    "id": "01-initial",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r1",
+    "title": "Initial admissions page",
+    "file": "01-initial.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "North",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: North",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "02-heading",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r2",
+    "title": "Heading-only change: North to South",
+    "file": "02-heading.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "South",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: South",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "03-unrelated",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r3",
+    "title": "Unrelated paragraph edit",
+    "file": "03-unrelated.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "South",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: South",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "04-move",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r4",
+    "title": "Move the identical deadline block",
+    "file": "04-move.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "South",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:1",
+        "heading_path": [
+          "Campus: South",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "05-duplicate",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r5",
+    "title": "Duplicate text in a different campus section",
+    "file": "05-duplicate.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "South",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:1",
+        "heading_path": [
+          "Campus: South",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      },
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "West",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:2",
+        "heading_path": [
+          "Campus: West",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "06-table",
+    "source": "https://synthetic.example/scholarships",
+    "revision": "r1",
+    "title": "Initial scholarship table",
+    "file": "06-table.html",
+    "expected": [
+      {
+        "kind": "SCHOLARSHIP_DEADLINE",
+        "campus": "North",
+        "subject": "Merit",
+        "cycle": "2027",
+        "deadline": "2027-04-15",
+        "location": "table:0/row:1/cell:1",
+        "heading_path": [
+          "Campus: North",
+          "Scholarship: Merit"
+        ],
+        "column_headers": [
+          "Scholarship deadline | Cycle: 2027"
+        ],
+        "row_label": "Scholarship: Merit"
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "07-column",
+    "source": "https://synthetic.example/scholarships",
+    "revision": "r2",
+    "title": "Column-header-only change: cycle 2028",
+    "file": "07-column.html",
+    "expected": [
+      {
+        "kind": "SCHOLARSHIP_DEADLINE",
+        "campus": "North",
+        "subject": "Merit",
+        "cycle": "2028",
+        "deadline": "2027-04-15",
+        "location": "table:0/row:1/cell:1",
+        "heading_path": [
+          "Campus: North",
+          "Scholarship: Merit"
+        ],
+        "column_headers": [
+          "Scholarship deadline | Cycle: 2028"
+        ],
+        "row_label": "Scholarship: Merit"
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "08-second-source",
+    "source": "https://synthetic.example/bulletin",
+    "revision": "r1",
+    "title": "Second source supports South",
+    "file": "08-second-source.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "South",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: South",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "09-remove-one",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r6",
+    "title": "Remove one of two South supports",
+    "file": "09-remove-one.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "West",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-01",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: West",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "10-remove-last",
+    "source": "https://synthetic.example/bulletin",
+    "revision": "r2",
+    "title": "Remove the last South support",
+    "file": "10-remove-last.html",
+    "expected": [],
+    "fail_once": false
+  },
+  {
+    "id": "11-conflict",
+    "source": "https://synthetic.example/west-notice",
+    "revision": "r1",
+    "title": "Conflicting West deadline",
+    "file": "11-conflict.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "West",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-15",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: West",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": false
+  },
+  {
+    "id": "12-failure-retry",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r7",
+    "title": "Fail once, then retry a new deadline",
+    "file": "12-failure-retry.html",
+    "expected": [
+      {
+        "kind": "APPLICATION_DEADLINE",
+        "campus": "West",
+        "subject": "BSc AI",
+        "cycle": "2027",
+        "deadline": "2027-06-20",
+        "location": "block:0",
+        "heading_path": [
+          "Campus: West",
+          "Program: BSc AI",
+          "Cycle: 2027"
+        ],
+        "column_headers": [],
+        "row_label": ""
+      }
+    ],
+    "fail_once": true
+  },
+  {
+    "id": "13-remove-conflict",
+    "source": "https://synthetic.example/west-notice",
+    "revision": "r2",
+    "title": "Retire the conflicting notice",
+    "file": "13-remove-conflict.html",
+    "expected": [],
+    "fail_once": false
+  },
+  {
+    "id": "14-unsupported-table",
+    "source": "https://synthetic.example/ambiguous",
+    "revision": "r1",
+    "title": "Unsupported merged table cells",
+    "file": "14-unsupported-table.html",
+    "expected": [],
+    "fail_once": false
+  },
+  {
+    "id": "15-total-removal",
+    "source": "https://synthetic.example/admissions",
+    "revision": "r8",
+    "title": "Remove the final West deadline",
+    "file": "15-total-removal.html",
+    "expected": [],
+    "fail_once": false
+  },
+  {
+    "id": "16-empty-graph",
+    "source": "https://synthetic.example/scholarships",
+    "revision": "r3",
+    "title": "Remove last scholarship support",
+    "file": "16-empty-graph.html",
+    "expected": [],
+    "fail_once": false
+  }
+]

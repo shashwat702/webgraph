@@ -1,0 +1,8 @@
+# Copy to config.yml for the hosted-model workspace.
+neo4j:
+  uri: bolt://127.0.0.1:17687
+  username: neo4j
+  password: evidence-local-only
+  database: neo4j
+port: 8000
+host: 127.0.0.1

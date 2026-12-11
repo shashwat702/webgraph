@@ -1,0 +1,45 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDEs
+.idea/
+.vscode/
+
+# OS Specific
+.DS_Store
+
+# Environments
+venv/
+.venv
+env/
+.env
+.env.*
+!.env.example
+!.env.evidence.example
+src/app/config.yml
+
+# Logs and databases
+logs/
+*.log
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend
+src/frontend/node_modules
+src/frontend/dist
+src/frontend/.svelte-kit
+src/frontend/.env
+src/frontend/.env.*
+!src/frontend/.env.example
+src/frontend/*.log
+
+# Local verification tools and runtime output
+.tools/
+.runtime/

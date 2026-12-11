@@ -1,0 +1,1702 @@
+{
+  "corpus": {
+    "kind": "synthetic hand-annotated HTML",
+    "development_snapshots": 6,
+    "scored_snapshots": 7,
+    "held_out_lineages": 7,
+    "development_families": [
+      "admissions-ledger",
+      "course-prospectus",
+      "merchant-cards"
+    ],
+    "holdout_families": [
+      "admissions-ledger",
+      "compact-price-sheet",
+      "course-prospectus",
+      "merchant-cards",
+      "numbered-course-register",
+      "series-model-list"
+    ]
+  },
+  "arms": {
+    "A": "Live model unmeasured",
+    "B": "Enrolled positional rule, no drift checks",
+    "C": "Same rule with structural, datatype and quote checks",
+    "D_before": "Installed rule with semantic association and transformation gates",
+    "D": "Installed rule and bounded repairs with semantic and transformation gates"
+  },
+  "model": null,
+  "groups": {
+    "all": {
+      "metrics": {
+        "B": {
+          "gold": 28,
+          "published": 12,
+          "correct": 4,
+          "wrong_edges": 8,
+          "correct_edges_withheld": 24,
+          "covered_keys": 12,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "model_calls": 0,
+          "elapsed_ms": 17.224,
+          "precision": 0.3333,
+          "recall": 0.1429,
+          "f1": 0.2,
+          "acceptance_coverage": 0.4286,
+          "evidence_location_accuracy": 0.3333,
+          "downstream_lookup_accuracy": 0.1429
+        },
+        "C": {
+          "gold": 28,
+          "published": 10,
+          "correct": 2,
+          "wrong_edges": 8,
+          "correct_edges_withheld": 26,
+          "covered_keys": 10,
+          "evidence_correct": 2,
+          "lookup_correct": 2,
+          "model_calls": 0,
+          "elapsed_ms": 14.313,
+          "precision": 0.2,
+          "recall": 0.0714,
+          "f1": 0.1053,
+          "acceptance_coverage": 0.3571,
+          "evidence_location_accuracy": 0.2,
+          "downstream_lookup_accuracy": 0.0714
+        },
+        "D_before": {
+          "gold": 28,
+          "published": 10,
+          "correct": 10,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 18,
+          "covered_keys": 10,
+          "evidence_correct": 10,
+          "lookup_correct": 10,
+          "model_calls": 0,
+          "elapsed_ms": 255.025,
+          "precision": 1.0,
+          "recall": 0.3571,
+          "f1": 0.5263,
+          "acceptance_coverage": 0.3571,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.3571
+        },
+        "D": {
+          "gold": 28,
+          "published": 22,
+          "correct": 22,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 6,
+          "covered_keys": 22,
+          "evidence_correct": 22,
+          "lookup_correct": 22,
+          "model_calls": 0,
+          "elapsed_ms": 1571.455,
+          "precision": 1.0,
+          "recall": 0.7857,
+          "f1": 0.88,
+          "acceptance_coverage": 0.7857,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.7857
+        }
+      },
+      "repair_attempts": 9,
+      "successful_repairs": 6
+    },
+    "known_revision": {
+      "metrics": {
+        "B": {
+          "gold": 16,
+          "published": 12,
+          "correct": 4,
+          "wrong_edges": 8,
+          "correct_edges_withheld": 12,
+          "covered_keys": 12,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "model_calls": 0,
+          "elapsed_ms": 11.062,
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "acceptance_coverage": 0.75,
+          "evidence_location_accuracy": 0.3333,
+          "downstream_lookup_accuracy": 0.25
+        },
+        "C": {
+          "gold": 16,
+          "published": 10,
+          "correct": 2,
+          "wrong_edges": 8,
+          "correct_edges_withheld": 14,
+          "covered_keys": 10,
+          "evidence_correct": 2,
+          "lookup_correct": 2,
+          "model_calls": 0,
+          "elapsed_ms": 10.155,
+          "precision": 0.2,
+          "recall": 0.125,
+          "f1": 0.1538,
+          "acceptance_coverage": 0.625,
+          "evidence_location_accuracy": 0.2,
+          "downstream_lookup_accuracy": 0.125
+        },
+        "D_before": {
+          "gold": 16,
+          "published": 10,
+          "correct": 10,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 6,
+          "covered_keys": 10,
+          "evidence_correct": 10,
+          "lookup_correct": 10,
+          "model_calls": 0,
+          "elapsed_ms": 250.521,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692,
+          "acceptance_coverage": 0.625,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.625
+        },
+        "D": {
+          "gold": 16,
+          "published": 14,
+          "correct": 14,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 2,
+          "covered_keys": 14,
+          "evidence_correct": 14,
+          "lookup_correct": 14,
+          "model_calls": 0,
+          "elapsed_ms": 911.165,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "acceptance_coverage": 0.875,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.875
+        }
+      },
+      "repair_attempts": 3,
+      "successful_repairs": 2
+    },
+    "unseen_family": {
+      "metrics": {
+        "B": {
+          "gold": 12,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 12,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "model_calls": 0,
+          "elapsed_ms": 6.162,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "acceptance_coverage": 0.0,
+          "evidence_location_accuracy": null,
+          "downstream_lookup_accuracy": 0.0
+        },
+        "C": {
+          "gold": 12,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 12,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "model_calls": 0,
+          "elapsed_ms": 4.158,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "acceptance_coverage": 0.0,
+          "evidence_location_accuracy": null,
+          "downstream_lookup_accuracy": 0.0
+        },
+        "D_before": {
+          "gold": 12,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 12,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "model_calls": 0,
+          "elapsed_ms": 4.504,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "acceptance_coverage": 0.0,
+          "evidence_location_accuracy": null,
+          "downstream_lookup_accuracy": 0.0
+        },
+        "D": {
+          "gold": 12,
+          "published": 8,
+          "correct": 8,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 8,
+          "evidence_correct": 8,
+          "lookup_correct": 8,
+          "model_calls": 0,
+          "elapsed_ms": 660.29,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "acceptance_coverage": 0.6667,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.6667
+        }
+      },
+      "repair_attempts": 6,
+      "successful_repairs": 4
+    },
+    "fees": {
+      "metrics": {
+        "B": {
+          "gold": 12,
+          "published": 4,
+          "correct": 0,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 12,
+          "covered_keys": 4,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "model_calls": 0,
+          "elapsed_ms": 7.932,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "acceptance_coverage": 0.3333,
+          "evidence_location_accuracy": 0.0,
+          "downstream_lookup_accuracy": 0.0
+        },
+        "C": {
+          "gold": 12,
+          "published": 4,
+          "correct": 0,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 12,
+          "covered_keys": 4,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "model_calls": 0,
+          "elapsed_ms": 4.792,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "acceptance_coverage": 0.3333,
+          "evidence_location_accuracy": 0.0,
+          "downstream_lookup_accuracy": 0.0
+        },
+        "D_before": {
+          "gold": 12,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 8,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "model_calls": 0,
+          "elapsed_ms": 70.176,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "acceptance_coverage": 0.3333,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.3333
+        },
+        "D": {
+          "gold": 12,
+          "published": 12,
+          "correct": 12,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 12,
+          "evidence_correct": 12,
+          "lookup_correct": 12,
+          "model_calls": 0,
+          "elapsed_ms": 544.839,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "acceptance_coverage": 1.0,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 1.0
+        }
+      },
+      "repair_attempts": 4,
+      "successful_repairs": 4
+    },
+    "catalog": {
+      "metrics": {
+        "B": {
+          "gold": 16,
+          "published": 8,
+          "correct": 4,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 12,
+          "covered_keys": 8,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "model_calls": 0,
+          "elapsed_ms": 9.292,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333,
+          "acceptance_coverage": 0.5,
+          "evidence_location_accuracy": 0.5,
+          "downstream_lookup_accuracy": 0.25
+        },
+        "C": {
+          "gold": 16,
+          "published": 6,
+          "correct": 2,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 14,
+          "covered_keys": 6,
+          "evidence_correct": 2,
+          "lookup_correct": 2,
+          "model_calls": 0,
+          "elapsed_ms": 9.521,
+          "precision": 0.3333,
+          "recall": 0.125,
+          "f1": 0.1818,
+          "acceptance_coverage": 0.375,
+          "evidence_location_accuracy": 0.3333,
+          "downstream_lookup_accuracy": 0.125
+        },
+        "D_before": {
+          "gold": 16,
+          "published": 6,
+          "correct": 6,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 10,
+          "covered_keys": 6,
+          "evidence_correct": 6,
+          "lookup_correct": 6,
+          "model_calls": 0,
+          "elapsed_ms": 184.849,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5455,
+          "acceptance_coverage": 0.375,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.375
+        },
+        "D": {
+          "gold": 16,
+          "published": 10,
+          "correct": 10,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 6,
+          "covered_keys": 10,
+          "evidence_correct": 10,
+          "lookup_correct": 10,
+          "model_calls": 0,
+          "elapsed_ms": 1026.616,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692,
+          "acceptance_coverage": 0.625,
+          "evidence_location_accuracy": 1.0,
+          "downstream_lookup_accuracy": 0.625
+        }
+      },
+      "repair_attempts": 5,
+      "successful_repairs": 2
+    }
+  },
+  "cases": [
+    {
+      "snapshot": "known-fee-b",
+      "lineage": "finch-fees",
+      "earlier_snapshot": "known-fee-a",
+      "domain": "fees",
+      "family": "admissions-ledger",
+      "split": "known_revision",
+      "notes": "Fee columns exchanged and M.Sc Materials removed.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 4,
+          "correct": 0,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 4,
+          "covered_keys": 4,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 470000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 155000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 450000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 140000
+            }
+          ],
+          "withheld": [
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 155000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 470000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 140000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 450000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 2.811
+        },
+        "C": {
+          "gold": 4,
+          "published": 4,
+          "correct": 0,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 4,
+          "covered_keys": 4,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 470000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 155000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 450000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 140000
+            }
+          ],
+          "withheld": [
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 155000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Energy",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 470000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 140000
+            },
+            {
+              "scope": "City campus 2030",
+              "entity": "M.Tech Robotics",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 450000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 2.607
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 68.143
+        },
+        "D": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 137.942
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "APPLICATION_FEE",
+          "attempted": false,
+          "status": "reused",
+          "successful": false,
+          "reasons": [],
+          "candidates": 0
+        },
+        {
+          "predicate": "COUNSELLING_FEE",
+          "attempted": false,
+          "status": "reused",
+          "successful": false,
+          "reasons": [],
+          "candidates": 0
+        }
+      ]
+    },
+    {
+      "snapshot": "known-fee-cards-b",
+      "lineage": "northstar-fees",
+      "earlier_snapshot": "known-fee-cards-a",
+      "domain": "fees",
+      "family": "course-prospectus",
+      "split": "known_revision",
+      "notes": "Section wrapper removed and scope heading changed; the broader main boundary also works on earlier development pages.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "West building 2029",
+              "entity": "MA Design",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 95000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Design",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 260000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Media",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 99000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Media",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 240000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.14
+        },
+        "C": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "West building 2029",
+              "entity": "MA Design",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 95000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Design",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 260000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Media",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 99000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Media",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 240000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 0.919
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "West building 2029",
+              "entity": "MA Design",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 95000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Design",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 260000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Media",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 99000
+            },
+            {
+              "scope": "West building 2029",
+              "entity": "MA Media",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 240000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.1
+        },
+        "D": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 227.421
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "APPLICATION_FEE",
+          "attempted": true,
+          "status": "repaired",
+          "successful": true,
+          "reasons": [
+            "Missing record boundary: section",
+            "Record coverage is incomplete"
+          ],
+          "candidates": 1
+        },
+        {
+          "predicate": "COUNSELLING_FEE",
+          "attempted": true,
+          "status": "repaired",
+          "successful": true,
+          "reasons": [
+            "Missing record boundary: section",
+            "Record coverage is incomplete"
+          ],
+          "candidates": 1
+        }
+      ]
+    },
+    {
+      "snapshot": "known-merchant-b",
+      "lineage": "cedar-trail",
+      "earlier_snapshot": "known-merchant-a",
+      "domain": "catalog",
+      "family": "merchant-cards",
+      "split": "known_revision",
+      "notes": "Record and field order changed; Cairn Stove offer changed.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 4,
+          "correct": 0,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 4,
+          "covered_keys": 4,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 6425
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 8499
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 18050
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 26000
+            }
+          ],
+          "withheld": [
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 8499
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 6425
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 26000
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 18050
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 3.638
+        },
+        "C": {
+          "gold": 4,
+          "published": 4,
+          "correct": 0,
+          "wrong_edges": 4,
+          "correct_edges_withheld": 4,
+          "covered_keys": 4,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 6425
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 8499
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 18050
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 26000
+            }
+          ],
+          "withheld": [
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 8499
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Cairn Stove",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 6425
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 26000
+            },
+            {
+              "scope": "Trail equipment",
+              "entity": "Orbit Tent",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 18050
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 3.545
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 96.995
+        },
+        "D": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 205.794
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "LIST_PRICE",
+          "attempted": false,
+          "status": "reused",
+          "successful": false,
+          "reasons": [],
+          "candidates": 0
+        },
+        {
+          "predicate": "SALE_PRICE",
+          "attempted": false,
+          "status": "reused",
+          "successful": false,
+          "reasons": [],
+          "candidates": 0
+        }
+      ]
+    },
+    {
+      "snapshot": "known-ambiguous-b",
+      "lineage": "firth-lights",
+      "earlier_snapshot": "known-ambiguous-a",
+      "domain": "catalog",
+      "family": "merchant-cards",
+      "split": "known_revision",
+      "notes": "Intended Tide Lamp sale is the first offer. Two identically labeled offers make it ambiguous; predicate-level abstention also withholds Crest Lantern.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 3.473
+        },
+        "C": {
+          "gold": 4,
+          "published": 2,
+          "correct": 2,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 2,
+          "covered_keys": 2,
+          "evidence_correct": 2,
+          "lookup_correct": 2,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Lighting",
+              "entity": "Crest Lantern",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4900
+            },
+            {
+              "scope": "Lighting",
+              "entity": "Tide Lamp",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4700
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 3.084
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 2,
+          "correct": 2,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 2,
+          "covered_keys": 2,
+          "evidence_correct": 2,
+          "lookup_correct": 2,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Lighting",
+              "entity": "Crest Lantern",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4900
+            },
+            {
+              "scope": "Lighting",
+              "entity": "Tide Lamp",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4700
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 84.283
+        },
+        "D": {
+          "gold": 4,
+          "published": 2,
+          "correct": 2,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 2,
+          "covered_keys": 2,
+          "evidence_correct": 2,
+          "lookup_correct": 2,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Lighting",
+              "entity": "Crest Lantern",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4900
+            },
+            {
+              "scope": "Lighting",
+              "entity": "Tide Lamp",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4700
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 340.008
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "LIST_PRICE",
+          "attempted": false,
+          "status": "reused",
+          "successful": false,
+          "reasons": [],
+          "candidates": 0
+        },
+        {
+          "predicate": "SALE_PRICE",
+          "attempted": true,
+          "status": "review",
+          "successful": false,
+          "reasons": [
+            "Tide Lamp: expected exactly one matching field label",
+            "Record coverage is incomplete",
+            "No repair passed the observed snapshot and available development checks"
+          ],
+          "candidates": 4
+        }
+      ]
+    },
+    {
+      "snapshot": "unseen-fee-b",
+      "lineage": "seaglass-fees",
+      "earlier_snapshot": "unseen-fee-a",
+      "domain": "fees",
+      "family": "numbered-course-register",
+      "split": "unseen_family",
+      "notes": "New list layout and different fee labels.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Piano",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 82000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Piano",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 138000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Violin",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 68000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Violin",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 111000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 3.981
+        },
+        "C": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Piano",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 82000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Piano",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 138000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Violin",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 68000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Violin",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 111000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.266
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Piano",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 82000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Piano",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 138000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Violin",
+              "predicate": "APPLICATION_FEE",
+              "unit": "INR",
+              "minor": 68000
+            },
+            {
+              "scope": "Weekend cohort 2031",
+              "entity": "Diploma Violin",
+              "predicate": "COUNSELLING_FEE",
+              "unit": "INR",
+              "minor": 111000
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 0.933
+        },
+        "D": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 179.476
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "APPLICATION_FEE",
+          "attempted": true,
+          "status": "repaired",
+          "successful": true,
+          "reasons": [
+            "Missing record boundary: table",
+            "Record coverage is incomplete"
+          ],
+          "candidates": 2
+        },
+        {
+          "predicate": "COUNSELLING_FEE",
+          "attempted": true,
+          "status": "repaired",
+          "successful": true,
+          "reasons": [
+            "Missing record boundary: table",
+            "Record coverage is incomplete"
+          ],
+          "candidates": 2
+        }
+      ]
+    },
+    {
+      "snapshot": "unseen-merchant-b",
+      "lineage": "quarry-prices",
+      "earlier_snapshot": "unseen-merchant-a",
+      "domain": "catalog",
+      "family": "compact-price-sheet",
+      "split": "unseen_family",
+      "notes": "New table layout with identity column between price columns.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Kitchen tools",
+              "entity": "Granite Press",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 5790
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Granite Press",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4500
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Swift Grinder",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 4820
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Swift Grinder",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 3500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.113
+        },
+        "C": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Kitchen tools",
+              "entity": "Granite Press",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 5790
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Granite Press",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4500
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Swift Grinder",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 4820
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Swift Grinder",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 3500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.419
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Kitchen tools",
+              "entity": "Granite Press",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 5790
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Granite Press",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 4500
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Swift Grinder",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 4820
+            },
+            {
+              "scope": "Kitchen tools",
+              "entity": "Swift Grinder",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 3500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.688
+        },
+        "D": {
+          "gold": 4,
+          "published": 4,
+          "correct": 4,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 0,
+          "covered_keys": 4,
+          "evidence_correct": 4,
+          "lookup_correct": 4,
+          "wrong": [],
+          "withheld": [],
+          "model_calls": 0,
+          "elapsed_ms": 97.446
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "LIST_PRICE",
+          "attempted": true,
+          "status": "repaired",
+          "successful": true,
+          "reasons": [
+            "Missing record boundary: section",
+            "Record coverage is incomplete"
+          ],
+          "candidates": 1
+        },
+        {
+          "predicate": "SALE_PRICE",
+          "attempted": true,
+          "status": "repaired",
+          "successful": true,
+          "reasons": [
+            "Missing record boundary: section",
+            "Record coverage is incomplete"
+          ],
+          "candidates": 1
+        }
+      ]
+    },
+    {
+      "snapshot": "unseen-identity-b",
+      "lineage": "orchard-audio",
+      "earlier_snapshot": "unseen-identity-a",
+      "domain": "catalog",
+      "family": "series-model-list",
+      "split": "unseen_family",
+      "notes": "Gold uses product names; both product names and series codes support internally consistent interpretations, so repair should abstain.",
+      "metrics": {
+        "B": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            },
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 6400
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 8800
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.068
+        },
+        "C": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            },
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 6400
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 8800
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.473
+        },
+        "D_before": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            },
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 6400
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 8800
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 1.883
+        },
+        "D": {
+          "gold": 4,
+          "published": 0,
+          "correct": 0,
+          "wrong_edges": 0,
+          "correct_edges_withheld": 4,
+          "covered_keys": 0,
+          "evidence_correct": 0,
+          "lookup_correct": 0,
+          "wrong": [],
+          "withheld": [
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            },
+            {
+              "scope": "Audio",
+              "entity": "Lumen Speaker",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 6400
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "LIST_PRICE",
+              "unit": "USD",
+              "minor": 8800
+            },
+            {
+              "scope": "Audio",
+              "entity": "Opal Receiver",
+              "predicate": "SALE_PRICE",
+              "unit": "USD",
+              "minor": 7500
+            }
+          ],
+          "model_calls": 0,
+          "elapsed_ms": 383.368
+        }
+      },
+      "repairs": [
+        {
+          "predicate": "LIST_PRICE",
+          "attempted": true,
+          "status": "review",
+          "successful": false,
+          "reasons": [
+            "Missing record boundary: section",
+            "Record coverage is incomplete",
+            "Multiple passing repairs produce incompatible edges or evidence"
+          ],
+          "candidates": 4
+        },
+        {
+          "predicate": "SALE_PRICE",
+          "attempted": true,
+          "status": "review",
+          "successful": false,
+          "reasons": [
+            "Missing record boundary: section",
+            "Record coverage is incomplete",
+            "Multiple passing repairs produce incompatible edges or evidence"
+          ],
+          "candidates": 4
+        }
+      ]
+    }
+  ]
+}

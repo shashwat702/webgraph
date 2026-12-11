@@ -1,0 +1,134 @@
+[
+  {
+    "group": "development",
+    "source": "terrace-arts",
+    "domain": "fees",
+    "family": "course-prospectus",
+    "scope": "Lakeside 2028",
+    "older": null,
+    "target": "dev-fee-cards-a",
+    "locator": {
+      "records": "article",
+      "entity": "h3",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        0,
+        1
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "BA History",
+        72000,
+        190000
+      ],
+      [
+        "BA Music",
+        85000,
+        210000
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "group": "development",
+    "source": "terrace-arts",
+    "domain": "fees",
+    "family": "course-prospectus",
+    "scope": "Eastside 2028",
+    "older": "dev-fee-cards-a",
+    "target": "dev-fee-cards-b",
+    "locator": {
+      "records": "article",
+      "entity": "h3",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "BA Music",
+        85000,
+        210000
+      ],
+      [
+        "BA History",
+        74000,
+        190000
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "group": "development",
+    "source": "dune-desks",
+    "domain": "catalog",
+    "family": "merchant-cards",
+    "scope": "Desks",
+    "older": null,
+    "target": "dev-merchant-a",
+    "locator": {
+      "records": "article",
+      "entity": "h4",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        0,
+        1
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Reed Writing Desk",
+        17550,
+        13925
+      ],
+      [
+        "Alder Stand",
+        11000,
+        9500
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "group": "development",
+    "source": "dune-desks",
+    "domain": "catalog",
+    "family": "merchant-cards",
+    "scope": "Desks",
+    "older": "dev-merchant-a",
+    "target": "dev-merchant-b",
+    "locator": {
+      "records": "article",
+      "entity": "h4",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Alder Stand",
+        11000,
+        9000
+      ],
+      [
+        "Reed Writing Desk",
+        17550,
+        13925
+      ]
+    ],
+    "note": ""
+  }
+]

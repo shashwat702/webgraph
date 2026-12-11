@@ -1,0 +1,238 @@
+[
+  {
+    "group": "known_revision",
+    "source": "finch-fees",
+    "domain": "fees",
+    "family": "admissions-ledger",
+    "scope": "City campus 2030",
+    "older": "known-fee-a",
+    "target": "known-fee-b",
+    "locator": {
+      "records": "tbody tr",
+      "entity": "th",
+      "global_labels": "thead th",
+      "values": "td",
+      "header_offset": 1,
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "M.Tech Energy",
+        155000,
+        470000
+      ],
+      [
+        "M.Tech Robotics",
+        140000,
+        450000
+      ]
+    ],
+    "note": "Fee columns exchanged and M.Sc Materials removed."
+  },
+  {
+    "group": "known_revision",
+    "source": "northstar-fees",
+    "domain": "fees",
+    "family": "course-prospectus",
+    "scope": "West building 2029",
+    "older": "known-fee-cards-a",
+    "target": "known-fee-cards-b",
+    "locator": {
+      "records": "article",
+      "entity": "h3",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "MA Media",
+        99000,
+        240000
+      ],
+      [
+        "MA Design",
+        95000,
+        260000
+      ]
+    ],
+    "note": "Section wrapper removed and scope heading changed; the broader main boundary also works on earlier development pages."
+  },
+  {
+    "group": "known_revision",
+    "source": "cedar-trail",
+    "domain": "catalog",
+    "family": "merchant-cards",
+    "scope": "Trail equipment",
+    "older": "known-merchant-a",
+    "target": "known-merchant-b",
+    "locator": {
+      "records": "article",
+      "entity": "h4",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Cairn Stove",
+        8499,
+        6425
+      ],
+      [
+        "Orbit Tent",
+        26000,
+        18050
+      ]
+    ],
+    "note": "Record and field order changed; Cairn Stove offer changed."
+  },
+  {
+    "group": "known_revision",
+    "source": "firth-lights",
+    "domain": "catalog",
+    "family": "merchant-cards",
+    "scope": "Lighting",
+    "older": "known-ambiguous-a",
+    "target": "known-ambiguous-b",
+    "locator": {
+      "records": "article",
+      "entity": "h4",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        0,
+        1
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Tide Lamp",
+        6000,
+        4700
+      ],
+      [
+        "Crest Lantern",
+        9300,
+        4900
+      ]
+    ],
+    "note": "Intended Tide Lamp sale is the first offer. Two identically labeled offers make it ambiguous; predicate-level abstention also withholds Crest Lantern."
+  },
+  {
+    "group": "unseen_family",
+    "source": "seaglass-fees",
+    "domain": "fees",
+    "family": "numbered-course-register",
+    "scope": "Weekend cohort 2031",
+    "older": "unseen-fee-a",
+    "target": "unseen-fee-b",
+    "locator": {
+      "records": "li",
+      "entity": "strong",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Diploma Piano",
+        82000,
+        138000
+      ],
+      [
+        "Diploma Violin",
+        68000,
+        111000
+      ]
+    ],
+    "note": "New list layout and different fee labels."
+  },
+  {
+    "group": "unseen_family",
+    "source": "quarry-prices",
+    "domain": "catalog",
+    "family": "compact-price-sheet",
+    "scope": "Kitchen tools",
+    "older": "unseen-merchant-a",
+    "target": "unseen-merchant-b",
+    "locator": {
+      "records": "tr:has(td)",
+      "entity": "td:nth-child(2)",
+      "global_labels": "th",
+      "values": "td:not(:nth-child(2))",
+      "label_slots": [
+        2,
+        0
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Swift Grinder",
+        4820,
+        3500
+      ],
+      [
+        "Granite Press",
+        5790,
+        4500
+      ]
+    ],
+    "note": "New table layout with identity column between price columns."
+  },
+  {
+    "group": "unseen_family",
+    "source": "orchard-audio",
+    "domain": "catalog",
+    "family": "series-model-list",
+    "scope": "Audio",
+    "older": "unseen-identity-a",
+    "target": "unseen-identity-b",
+    "locator": {
+      "records": "li",
+      "entity": "h4",
+      "labels": "dt",
+      "values": "dd",
+      "slots": [
+        0,
+        1
+      ],
+      "heading": "h2"
+    },
+    "rows": [
+      [
+        "Lumen Speaker",
+        7500,
+        6400
+      ],
+      [
+        "Opal Receiver",
+        8800,
+        7500
+      ]
+    ],
+    "note": "Gold uses product names; both product names and series codes support internally consistent interpretations, so repair should abstain."
+  }
+]

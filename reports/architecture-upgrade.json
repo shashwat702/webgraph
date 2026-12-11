@@ -1,0 +1,124 @@
+{
+  "mode": "synthetic fixture",
+  "description": "Timing includes run creation, planning, checkpoints and proof generation; baseline preparation is excluded. Evaluation counts include the initial cohort pass.",
+  "comparisons": [
+    {
+      "workload": "shared-impact",
+      "agreement": true,
+      "full": {
+        "mode": "full",
+        "workload": "shared-impact",
+        "budget": 4,
+        "cohort": 120,
+        "extractor_calls": 4,
+        "profiles_evaluated": 600,
+        "step_profiles_evaluated": [
+          120,
+          120,
+          120,
+          120
+        ],
+        "settled": 120,
+        "pending": 0,
+        "proofs_replay": true,
+        "elapsed_ms": 4493.527,
+        "preparation_calls": 10
+      },
+      "indexed": {
+        "mode": "indexed",
+        "workload": "shared-impact",
+        "budget": 4,
+        "cohort": 120,
+        "extractor_calls": 4,
+        "profiles_evaluated": 440,
+        "step_profiles_evaluated": [
+          20,
+          100,
+          100,
+          100
+        ],
+        "settled": 120,
+        "pending": 0,
+        "proofs_replay": true,
+        "elapsed_ms": 2797.485,
+        "preparation_calls": 10
+      }
+    },
+    {
+      "workload": "little-sharing",
+      "agreement": true,
+      "full": {
+        "mode": "full",
+        "workload": "little-sharing",
+        "budget": 3,
+        "cohort": 12,
+        "extractor_calls": 3,
+        "profiles_evaluated": 48,
+        "step_profiles_evaluated": [
+          12,
+          12,
+          12
+        ],
+        "settled": 3,
+        "pending": 9,
+        "proofs_replay": true,
+        "elapsed_ms": 1105.523,
+        "preparation_calls": 60
+      },
+      "indexed": {
+        "mode": "indexed",
+        "workload": "little-sharing",
+        "budget": 3,
+        "cohort": 12,
+        "extractor_calls": 3,
+        "profiles_evaluated": 15,
+        "step_profiles_evaluated": [
+          1,
+          1,
+          1
+        ],
+        "settled": 3,
+        "pending": 9,
+        "proofs_replay": true,
+        "elapsed_ms": 1112.257,
+        "preparation_calls": 60
+      }
+    },
+    {
+      "workload": "context-and-conflict",
+      "agreement": true,
+      "full": {
+        "mode": "full",
+        "workload": "context-and-conflict",
+        "budget": 1,
+        "cohort": 21,
+        "extractor_calls": 1,
+        "profiles_evaluated": 42,
+        "step_profiles_evaluated": [
+          21
+        ],
+        "settled": 20,
+        "pending": 1,
+        "proofs_replay": true,
+        "elapsed_ms": 665.995,
+        "preparation_calls": 10
+      },
+      "indexed": {
+        "mode": "indexed",
+        "workload": "context-and-conflict",
+        "budget": 1,
+        "cohort": 21,
+        "extractor_calls": 1,
+        "profiles_evaluated": 41,
+        "step_profiles_evaluated": [
+          20
+        ],
+        "settled": 20,
+        "pending": 1,
+        "proofs_replay": true,
+        "elapsed_ms": 602.636,
+        "preparation_calls": 10
+      }
+    }
+  ]
+}

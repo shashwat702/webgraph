@@ -1,0 +1,1167 @@
+{
+  "label_source": "Hand-authored corpus.py declarations; not extractor output",
+  "fixtures": [
+    {
+      "id": "vellore-70",
+      "source": "https://synthetic.example/policy/z-vellore",
+      "revision": "r1",
+      "file": "vellore-70.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vellore-75",
+      "source": "https://synthetic.example/policy/z-vellore",
+      "revision": "r2",
+      "file": "vellore-75.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 75.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chennai-70",
+      "source": "https://synthetic.example/policy/a-chennai",
+      "revision": "r1",
+      "file": "chennai-70.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chennai-three-edits",
+      "source": "https://synthetic.example/policy/a-chennai",
+      "revision": "r2",
+      "file": "chennai-three-edits.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 75.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-07-15"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "portfolio",
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trichy-missing",
+      "source": "https://synthetic.example/policy/trichy",
+      "revision": "r1",
+      "file": "trichy-missing.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trichy-documents",
+      "source": "https://synthetic.example/policy/trichy",
+      "revision": "r2",
+      "file": "trichy-documents.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Trichy",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "second-70",
+      "source": "https://synthetic.example/policy/support",
+      "revision": "r1",
+      "file": "second-70.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "conflicting-75",
+      "source": "https://synthetic.example/policy/conflict",
+      "revision": "r1",
+      "file": "conflicting-75.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 75.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "support-removed",
+      "source": "https://synthetic.example/policy/support",
+      "revision": "r2",
+      "file": "support-removed.html",
+      "expected": []
+    },
+    {
+      "id": "conflict-removed",
+      "source": "https://synthetic.example/policy/conflict",
+      "revision": "r2",
+      "file": "conflict-removed.html",
+      "expected": []
+    },
+    {
+      "id": "vellore-no-score",
+      "source": "https://synthetic.example/policy/z-vellore",
+      "revision": "r3",
+      "file": "vellore-no-score.html",
+      "expected": [
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vellore-move",
+      "source": "https://synthetic.example/policy/z-vellore",
+      "revision": "r4",
+      "file": "vellore-move.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vellore-unrelated",
+      "source": "https://synthetic.example/policy/z-vellore",
+      "revision": "r5",
+      "file": "vellore-unrelated.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vellore-retry",
+      "source": "https://synthetic.example/policy/z-vellore",
+      "revision": "retry",
+      "file": "vellore-retry.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "source": "https://synthetic.example/policy/failed-notice",
+      "revision": "r1",
+      "file": "failure.html",
+      "expected": []
+    },
+    {
+      "id": "heading-vellore",
+      "source": "https://synthetic.example/policy/scope-heading",
+      "revision": "r1",
+      "file": "heading-vellore.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "heading-chennai",
+      "source": "https://synthetic.example/policy/scope-heading",
+      "revision": "r2",
+      "file": "heading-chennai.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "table-2027",
+      "source": "https://synthetic.example/policy/table",
+      "revision": "r1",
+      "file": "table-2027.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "table-2028",
+      "source": "https://synthetic.example/policy/table",
+      "revision": "r2",
+      "file": "table-2028.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2028",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-scope",
+      "source": "https://synthetic.example/policy/ambiguous",
+      "revision": "r1",
+      "file": "ambiguous-scope.html",
+      "expected": []
+    },
+    {
+      "id": "unsupported-table",
+      "source": "https://synthetic.example/policy/unsupported",
+      "revision": "r1",
+      "file": "unsupported-table.html",
+      "expected": []
+    },
+    {
+      "id": "deadline-baseline",
+      "source": "https://synthetic.example/policy/deadline",
+      "revision": "r1",
+      "file": "deadline-baseline.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-05-01"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deadline-cutoff-edit",
+      "source": "https://synthetic.example/policy/deadline",
+      "revision": "r2",
+      "file": "deadline-cutoff-edit.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 75.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-05-01"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": []
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "waiver",
+      "source": "https://synthetic.example/policy/waiver",
+      "revision": "r1",
+      "file": "waiver.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "APPLICATION_DEADLINE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "kind": "REQUIRED_DOCUMENT",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "documents": [
+              "english test",
+              "transcript"
+            ]
+          }
+        },
+        {
+          "kind": "WAIVER",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "alternatives": [
+              {
+                "document": "english test",
+                "alternative": "medium of instruction certificate"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "APPLICATION_FEE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "currency": "INR",
+            "amount": "1200.00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate-context",
+      "source": "https://synthetic.example/policy/duplicate",
+      "revision": "r1",
+      "file": "duplicate-context.html",
+      "expected": [
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Vellore",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        },
+        {
+          "kind": "MINIMUM_SCORE",
+          "scope": {
+            "institution": "Synthetic University",
+            "campus": "Chennai",
+            "program": "BSc AI",
+            "intake": "2027",
+            "round": "General"
+          },
+          "value": {
+            "percent": 70.0
+          }
+        }
+      ]
+    }
+  ]
+}
