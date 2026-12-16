@@ -3,28 +3,85 @@ from fastapi.testclient import TestClient
 from app import local_data_api
 from app.main import app
 from services.local_data import InputSource, compare_versions, comparison_report, rank
+from evidence_graph.models import digest
 
 
 class InMemoryGraph:
     def __init__(self):
         self.sources = {}
+        self.revisions = {}
 
     def publish(self, source, title, rows):
+        history = self.revisions.setdefault(source.id, [])
+        unchanged = bool(history and history[-1]["title"] == title and history[-1]["excerpts"] == rows)
+        if not unchanged:
+            history.append({"version": len(history) + 1, "title": title, "excerpts": rows, "saved_at": None})
         self.sources[source.id] = (source, title, rows)
-        return {"version": 1, "unchanged": False}
+        return {"version": len(history), "unchanged": unchanged}
 
     def source_list(self):
-        return [{"id": key, "title": title, "count": len(rows)}
+        return [{"id": key, "title": title, "count": len(rows), "version": len(self.revisions[key])}
                 for key, (_, title, rows) in self.sources.items()]
 
-    def search(self, question, source_id):
-        return rank(question, (dict(row, source_id=source.id, title=title, url=source.url)
-                               for source, title, rows in self.sources.values()
-                               if not source_id or source.id == source_id for row in rows))
+    def current_excerpts(self, source_id):
+        return [dict(row, source_id=source.id, title=title, url=source.url, label=source.label)
+                for source, title, rows in self.sources.values()
+                if not source_id or source.id == source_id for row in rows]
+
+    def project_file_states(self, source_id):
+        return {key: {"hash": digest([title, rows]), "version": len(self.revisions[key])}
+                for key, (_, title, rows) in self.sources.items()
+                if key.startswith("file:") and (source_id is None or key == source_id)}
+
+    def history(self, key):
+        return list(reversed(self.revisions[key])) if key in self.revisions else None
+
+    def compare(self, key, before, after):
+        source = self.sources[key][0]
+        return comparison_report({"id": key, "label": source.label, "url": source.url},
+                                 self.revisions[key][before-1], self.revisions[key][after-1], [])
+
+
+def test_search_and_history_reread_the_configured_path(tmp_path, monkeypatch):
+    path = tmp_path / "reference.html"
+    source = InputSource("file:data/reference.html", path.name, "html", path=path)
+    graph = InMemoryGraph()
+    monkeypatch.setattr(local_data_api, "configured_inputs", lambda: {source.id: source})
+    monkeypatch.setitem(app.dependency_overrides, local_data_api.local_graph, lambda: graph)
+    def edit(amount):
+        path.write_text(f"<body><h2>Robotics</h2><p>Term fee is INR {amount}.</p>Open weekdays.</body>", encoding="utf8")
+    with TestClient(app) as client:
+        edit(120)
+        client.post("/local-data/ingest", json={"ids": [source.id]}).raise_for_status()
+        edit(180)
+        params = {"source_id": source.id, "question": "term fee"}
+        result = client.get("/local-data/search", params=params).json()
+        assert "180" in result["matches"][0]["text"]
+        report, = result["file_changes"]
+        assert report["added"]["excerpts"][0]["heading"] == "Robotics"
+        assert report["removed"]["excerpts"][0]["text"] == "Term fee is INR 120."
+        assert (report["before"]["version"], report["after"]["version"]) == (1, 2)
+        path.write_text(path.read_text().replace("<p>", '<p class="updated">'), encoding="utf8")
+        assert len(client.get("/local-data/versions", params=params).json()["versions"]) == 2
+        edit(210)
+        assert client.get("/local-data/versions", params=params).json()["versions"][0]["version"] == 3
+        path.write_text(path.read_text().replace("Open weekdays.", "Open Saturdays."), encoding="utf8")
+        result = client.get("/local-data/search", params={"question": "Saturdays"}).json()
+        assert result["file_changes"][0]["added"]["excerpts"][0]["text"] == "Open Saturdays."
+        path.write_text("<body><h2>Robotics</h2><p>Open Saturdays.</p><h2>Next intake</h2></body>", encoding="utf8")
+        result = client.get("/local-data/search", params=params).json()
+        assert result["file_changes"][0]["added"]["excerpts"][0]["text"] == "Next intake"
+        path.write_text("", encoding="utf8")
+        result = client.get("/local-data/search", params=params).json()
+        assert result["matches"] == []
+        assert result["file_changes"][0]["removed"]["count"] == 2
+        path.unlink()
+        assert client.get("/local-data/search", params=params).status_code == 409
 
 
 def test_configured_import_and_queries_need_no_model(monkeypatch):
     graph = InMemoryGraph()
+    monkeypatch.setattr("services.source_answers.explore", lambda *args: ([], [], set()))
     url = "https://example.com/"
     source = InputSource("website", url, "html", url=url, selected=True)
     monkeypatch.setattr(local_data_api, "configured_inputs", lambda: {source.id: source})

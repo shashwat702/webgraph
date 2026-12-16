@@ -12,15 +12,17 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from textwrap import wrap
+from time import monotonic
 from urllib.parse import urljoin, urlsplit
 
 import httpx
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from neo4j import GraphDatabase
 
 from app.utils import read_yaml_file
 from evidence_graph.models import digest
 from evidence_graph.parser import normalize
+from services.passage_diff import annotate_changes
 
 SRC_DIR = Path(__file__).resolve().parents[1]
 SOURCE_CONFIG = SRC_DIR / "datalayer" / "datasources.yml"
@@ -99,15 +101,20 @@ def website_input(value: str) -> InputSource:
     return InputSource(f"web:{url}", url, "html", url=url)
 
 
-def fetch_web_page(value: str) -> bytes:
+def fetch_resource(value: str, content_types: set[str], *, allowed_hosts=None, timeout=12, deadline=None):
     url = website_url(value)
     for _ in range(4):
         host = url.raw_host.decode("ascii")
+        if allowed_hosts is not None and host not in allowed_hosts:
+            raise ValueError("The link leads outside the selected website.")
         addresses = public_addresses(host)
+        remaining = timeout if deadline is None else min(timeout, deadline - monotonic())
+        if remaining <= 0:
+            raise ValueError("The website lookup timed out.")
         headers = {"Host": host, "Accept-Encoding": "identity",
                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
         # Connect to a validated IP, while TLS still checks the site's actual hostname.
-        with httpx.Client(headers=headers, timeout=12, trust_env=False) as client:
+        with httpx.Client(headers=headers, timeout=remaining, trust_env=False) as client:
             request = client.build_request("GET", url.copy_with(host=addresses[0]),
                                            extensions={"sni_hostname": host})
             response = client.send(request, stream=True, follow_redirects=False)
@@ -116,15 +123,21 @@ def fetch_web_page(value: str) -> bytes:
                 continue
             response.raise_for_status()
             content_type = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
-            if content_type not in {"text/html", "application/xhtml+xml"}:
-                raise ValueError("The website did not return an HTML page.")
+            if content_type not in content_types:
+                raise ValueError("The website returned an unsupported document format.")
             data = bytearray()
             for chunk in response.iter_bytes(chunk_size=65536):
+                if deadline is not None and monotonic() > deadline:
+                    raise ValueError("The website lookup timed out.")
                 data.extend(chunk)
                 if len(data) > MAX_BYTES:
                     raise ValueError("The page exceeds the 2 MiB limit.")
-            return bytes(data)
+            return str(url), content_type, bytes(data)
     raise ValueError("The website returned too many redirects.")
+
+
+def fetch_web_page(value: str) -> bytes:
+    return fetch_resource(value, {"text/html", "application/xhtml+xml"})[2]
 
 
 def read_input(source: InputSource) -> bytes:
@@ -136,20 +149,60 @@ def read_input(source: InputSource) -> bytes:
     raise ValueError("This source needs to be uploaded again.")
 
 
-def html_passages(data: bytes, fallback: str):
+def html_passages(data: bytes, fallback: str, *, local_file=False):
     soup = BeautifulSoup(data, "html.parser")
     title = normalize(soup.title.get_text(" ", strip=True)) if soup.title else fallback
-    body = soup.body or soup
+    body = soup.body or soup.html or soup
     for element in body.select('script, style, template, noscript, svg, nav, [hidden], [aria-hidden="true"]'):
         element.decompose()
+    if local_file:
+        # Text typed directly inside a section or between paragraphs is visible content too.
+        boundaries = set(BLOCK_TAGS) | {"html", "head", "title", "section", "article", "main", "table", "ol", "ul", "header", "footer"}
+        for container in [body, *body.find_all(["section", "article", "main", "div", "header", "footer"])]:
+            if container.name == "div" and not container.find(BLOCK_TAGS):
+                continue  # The extractor already reads this div as a single passage.
+            paragraph = None
+            for child in list(container.children):
+                if isinstance(child, Comment):
+                    continue
+                if isinstance(child, Tag) and (child.name in boundaries or child.find(list(boundaries))):
+                    paragraph = None
+                    continue
+                text = str(child) if isinstance(child, NavigableString) else child.get_text(" ", strip=True)
+                if paragraph is None and text.strip():
+                    paragraph = soup.new_tag("p")
+                    child.insert_before(paragraph)
+                if paragraph is not None:
+                    paragraph.append(child.extract())
     headings: list[tuple[int, str]] = []
+    tables = {}
+    for number, table in enumerate(body.find_all("table"), 1):
+        header = table.find("tr")
+        if header is None:
+            continue
+        cells = header.find_all(["td", "th"], recursive=False)
+        if not cells or not all(cell.name == "th" for cell in cells) or table.select_one('[rowspan], [colspan]'):
+            continue
+        labels = [normalize(cell.get_text(" ", strip=True)) for cell in cells]
+        caption = table.find("caption")
+        name = normalize(caption.get_text(" ", strip=True)) if caption else ""
+        if all(labels) and len(set(labels)) == len(labels):
+            tables[id(table)] = (labels, f"Table {number}" + (f" · {name}" if name else ""))
     passages = [("Page title", title)] if soup.title else []
+    pending_heading = None
     for element in body.find_all(BLOCK_TAGS):
         name = element.name
         if element.find_parent(["p", "li", "dt", "dd", "tr", "blockquote"]):
             continue
         if name == "tr":
             cells = element.find_all(["td", "th"], recursive=False)
+            schema = tables.get(id(element.find_parent("table")))
+            if schema and len(schema[0]) == len(cells) and any(cell.name == "td" for cell in cells):
+                values = [normalize(cell.get_text(" ", strip=True)) for cell in cells]
+                heading = " / ".join([*(label for _, label in headings), schema[1]])
+                passages.append((heading, " | ".join(f"{key}: {val}" for key, val in zip(schema[0], values))))
+                pending_heading = None
+                continue
             text = " | ".join(cell.get_text(" ", strip=True) for cell in cells)
         else:
             text = element.get_text(" ", strip=True)
@@ -163,10 +216,17 @@ def html_passages(data: bytes, fallback: str):
             continue
         if name in HEADINGS:
             level = int(name[1])
+            if pending_heading and headings[-1][0] >= level:
+                passages.append(pending_heading)
             headings = [(depth, heading) for depth, heading in headings if depth < level]
             headings.append((level, text))
+            if local_file:
+                pending_heading = (" / ".join(label for _, label in headings[:-1]), text)
         else:
             passages.append((" / ".join(heading for _, heading in headings), text))
+            pending_heading = None
+    if pending_heading:
+        passages.append(pending_heading)
     if not any(heading != "Page title" for heading, _ in passages):
         passages.append(("", normalize(body.get_text(" ", strip=True))))
     return title or fallback, passages
@@ -179,13 +239,15 @@ def decode_text(data: bytes) -> str:
         return data.decode("cp1252", errors="replace")
 
 
-def extract(source: InputSource, data: bytes) -> tuple[str, list[dict]]:
+def extract(source: InputSource, data: bytes, *, allow_empty_html=False) -> tuple[str, list[dict]]:
     if len(data) > MAX_BYTES:
         raise ValueError("The file exceeds the 2 MiB limit.")
     if not data.strip():
+        if allow_empty_html and source.kind == "html":
+            return source.label, []
         raise ValueError("The source is empty.")
     if source.kind == "html":
-        title, passages = html_passages(data, source.label)
+        title, passages = html_passages(data, source.label, local_file=not source.url)
     elif source.kind == "csv":
         title = source.label
         reader = csv.reader(io.StringIO(decode_text(data), newline=""), strict=True)
@@ -213,7 +275,7 @@ def extract(source: InputSource, data: bytes) -> tuple[str, list[dict]]:
             rows.append({"position": len(rows) + 1, "heading": heading[:400], "text": chunk})
             if len(rows) > 2500:
                 raise ValueError("The source contains more than 2,500 excerpts. Split it before importing.")
-    if not rows:
+    if not rows and not (allow_empty_html and source.kind == "html"):
         raise ValueError("No readable text or data rows were found.")
     return title[:400], rows
 
@@ -305,8 +367,9 @@ def comparison_report(source: dict, before: dict, after: dict, questions: Iterab
     def metadata(snapshot):
         return {key: snapshot[key] for key in ("version", "title", "saved_at")}
 
-    return {**compare_versions(before, after), "source": source, "before": metadata(before),
+    report = {**compare_versions(before, after), "source": source, "before": metadata(before),
             "after": metadata(after), "match_limit": QUESTION_MATCH_LIMIT, "questions": evidence}
+    return annotate_changes(report, old_rows, new_rows)
 
 
 def comparison_example():
@@ -349,6 +412,12 @@ class LocalGraph:
         if row and row["url"]:
             return InputSource(source_id, row["url"], "html", url=row["url"])
         return None
+
+    def project_file_states(self, source_id):
+        with self.driver.session(database=self.database) as session:
+            return {row["id"]: row.data() for row in session.run(
+                "MATCH (s:LocalDataSource) WHERE s.id STARTS WITH 'file:' AND ($id IS NULL OR s.id=$id) "
+                "RETURN s.id AS id, s.content_hash AS hash, coalesce(s.version,1) AS version", id=source_id)}
 
     def publish(self, source: InputSource, title: str, rows: list[dict]):
         content_hash = digest([title, rows])
@@ -446,10 +515,10 @@ class LocalGraph:
         with self.driver.session(database=self.database) as session:
             records = session.run(
                 "MATCH (s:LocalDataSource {id:$id})-[:LOCAL_HAS_REVISION]->(r:LocalDataRevision) "
-                "WHERE r.version IN $versions MATCH (r)-[:LOCAL_HAS_EXCERPT]->(e:LocalDataExcerpt) "
+                "WHERE r.version IN $versions OPTIONAL MATCH (r)-[:LOCAL_HAS_EXCERPT]->(e:LocalDataExcerpt) "
                 "WITH s,r,e ORDER BY e.position "
                 "RETURN r.version AS version, r.title AS title, toString(r.saved_at) AS saved_at, "
-                "s.label AS label, s.url AS url, collect({position:e.position,heading:e.heading,text:e.text}) AS excerpts",
+                "s.label AS label, s.url AS url, collect(e{.position,.heading,.text}) AS excerpts",
                 id=source_id, versions=[before, after],
             )
             versions = {record["version"]: record.data() for record in records}
@@ -459,15 +528,17 @@ class LocalGraph:
         questions = (item["question"] for item in self.questions(source_id) or ())
         return comparison_report(source, versions[before], versions[after], questions)
 
-    def search(self, question: str, source_id: str | None):
-        if not terms(question):
-            return []
+    def current_excerpts(self, source_id: str | None):
         with self.driver.session(database=self.database) as session:
             rows = session.run("MATCH (s:LocalDataSource)-[:LOCAL_HAS_EXCERPT]->(e:LocalDataExcerpt) "
                                "WHERE $source_id IS NULL OR s.id = $source_id "
                                "RETURN s.id AS source_id, s.title AS title, s.url AS url, s.label AS label, "
-                               "e.position AS position, e.heading AS heading, e.text AS text", source_id=source_id)
-            return rank(question, (row.data() for row in rows))
+                               "toString(s.ingested_at) AS saved_at, e.position AS position, "
+                               "e.heading AS heading, e.text AS text ORDER BY s.id, e.position", source_id=source_id)
+            return [row.data() for row in rows]
+
+    def search(self, question: str, source_id: str | None):
+        return rank(question, self.current_excerpts(source_id)) if terms(question) else []
 
     def browse(self, source_id: str, offset: int, limit: int):
         with self.driver.session(database=self.database) as session:

@@ -1,17 +1,22 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { localDataAPI, type ConfiguredSource, type Excerpt, type ImportResult, type IndexedSource,
-    type SavedQuestion, type SourceComparison as Comparison, type SourceVersion } from '$lib/api/localData';
+    type SavedQuestion, type SearchResult, type SourceComparison as Comparison, type SourceVersion } from '$lib/api/localData';
   import SourceComparison from './SourceComparison.svelte';
+  import FileDifference from './FileDifference.svelte';
+  import { canLinkFiles, checkLinkedFiles, chooseLinkedFile, linkedIds } from '$lib/localFiles';
+  import { auditRequest, comparisonFindings, importFindings, searchFindings } from '$lib/stores/sourceAudit';
 
   let configured: ConfiguredSource[] = [];
   let indexed: IndexedSource[] = [];
   let selectedHTML: string[] = [];
   let files: FileList;
+  let connected: string[] = [];
   let website = '';
   let filter = '';
   let question = '';
   let searchedQuestion = '';
+  let searchResult: SearchResult | null = null;
   let source = '';
   let matches: Excerpt[] | null = null;
   let results: ImportResult[] = [];
@@ -49,6 +54,7 @@
   function loadSources() {
     return perform('sources', async () => {
       ({ configured, indexed } = await localDataAPI.sources());
+      connected = await linkedIds();
       selectedHTML = configured.filter(item => item.kind === 'html' && item.selected).map(item => item.id);
     });
   }
@@ -56,7 +62,9 @@
   function ingest(kind: 'html' | 'csv') {
     return perform(kind, async () => {
       results = [];
-      ({ results, indexed } = await localDataAPI.ingest(kind === 'html' ? selectedHTML : csv.map(item => item.id)));
+      const ids = kind === 'html' ? selectedHTML : csv.map(item => item.id);
+      const labels = configured.filter(item => ids.includes(item.id)).map(item => item.label);
+      ({ results, indexed } = await auditRequest('Source import', labels.join(', '), () => localDataAPI.ingest(ids), importFindings));
       await rereadSelected();
     });
   }
@@ -64,7 +72,8 @@
   function addWebsite() {
     return perform('website', async () => {
       results = [];
-      ({ results, indexed } = await localDataAPI.website(website.trim()));
+      const url = website.trim();
+      ({ results, indexed } = await auditRequest('Website import', url, () => localDataAPI.website(url), importFindings));
       const item = indexed.find(entry => entry.url && entry.label === results[0]?.label);
       if (item && !results[0]?.error) {
         website = '';
@@ -78,10 +87,36 @@
     if (!file) return;
     return perform('upload', async () => {
       results = [];
-      ({ results, indexed } = await localDataAPI.upload(file));
+      ({ results, indexed } = await auditRequest('File import', file.name, () => localDataAPI.upload(file), importFindings));
       const item = indexed.find(entry => entry.id === `upload:${file.name.trim()}`);
       if (item) await readSource(item);
     });
+  }
+
+  function displaySource(item: IndexedSource) {
+    if (item.id.startsWith('file:')) return 'Project · src/' + item.id.slice(5);
+    if (item.id.startsWith('upload:')) return (connected.includes(item.id) ? 'Linked file · ' : 'Uploaded copy · ') + item.label;
+    return item.label;
+  }
+
+  function linkFile(existing?: IndexedSource) {
+    return perform('link-file', async () => {
+      try {
+        const {id, response} = await chooseLinkedFile(existing);
+        ({ results, indexed } = response);
+        connected = await linkedIds();
+        const item = indexed.find(entry => entry.id === id);
+        if (item) await readSource(item);
+        notice = 'File linked. Search or compare after saving edits.';
+      } catch (cause) {
+        if (cause instanceof DOMException && cause.name === 'AbortError') return;
+        throw cause;
+      }
+    });
+  }
+
+  async function refreshLibrary() {
+    ({ indexed } = await localDataAPI.sources());
   }
 
   async function rereadSelected() {
@@ -92,11 +127,29 @@
   function search() {
     return perform('search', async () => {
       const query = question.trim();
-      const response = await localDataAPI.search(query, source);
+      const item = indexed.find(entry => entry.id === source);
+      const scope = item ? displaySource(item) : 'All saved sources';
+      const response = await auditRequest('Search', scope, async () => {
+        const {updated, notes} = await checkLinkedFiles(source, indexed.map(entry => entry.id));
+        const result = await localDataAPI.search(query, source);
+        if (!source) {
+          (result.checks ??= []).unshift(...notes);
+          for (const change of updated) {
+            if (change.version > 1) (result.file_changes ??= []).push(await localDataAPI.compare(change.id, change.version - 1, change.version));
+          }
+        } else if (connected.includes(source)) {
+          (result.checks ??= []).unshift('Read the linked file and compared its current contents with its last import.');
+        } else if (source.startsWith('upload:')) {
+          (result.checks ??= []).unshift('Searched the uploaded snapshot. Link the original file to follow edits on disk.');
+        }
+        return result;
+      }, searchFindings, query);
+      searchResult = response;
       searchedQuestion = query;
       viewedSource = null;
       matches = response.matches;
       view = 'search';
+      if (!item?.url) await refreshLibrary();
     });
   }
 
@@ -111,18 +164,36 @@
   }
 
   async function readHistory(item: IndexedSource) {
-    ({ versions } = await localDataAPI.history(item.id));
-    viewedSource = item;
+    if (viewedSource?.id !== item.id) savedQuestions = (await localDataAPI.questions(item.id)).questions;
+    if (item.url) {
+      ({ versions } = await localDataAPI.history(item.id));
+      comparison = null;
+    } else {
+      const result = await auditRequest('Version comparison', displaySource(item), async () => {
+        await checkLinkedFiles(item.id, [item.id]);
+        const {versions} = await localDataAPI.history(item.id);
+        const report = versions.length > 1 ? await localDataAPI.compare(item.id, versions[1].version, versions[0].version) : null;
+        return {versions, report};
+      }, ({versions, report}) => report ? comparisonFindings(report) : ({
+        outcome: `One saved version (v${versions[0]?.version ?? 1})`,
+        checks: [item.id.startsWith('file:') || connected.includes(item.id)
+          ? 'Checked the file on disk. Its extracted title and ordered passages match the saved version.'
+          : 'Only the uploaded snapshot is available. Link the original file to compare future edits.'], evidence: []
+      }));
+      versions = result.versions;
+      comparison = result.report;
+      await refreshLibrary();
+    }
+    viewedSource = indexed.find(entry => entry.id === item.id) || item;
     before = versions[1]?.version ?? 1;
     after = versions[0]?.version ?? 1;
-    comparison = null;
     view = 'history';
   }
 
   function refreshWebsite(item: IndexedSource) {
     return perform('refresh', async () => {
       results = [];
-      ({ results, indexed } = await localDataAPI.refresh(item.id));
+      ({ results, indexed } = await auditRequest('Website refresh', item.label, () => localDataAPI.refresh(item.id), importFindings));
       if (results[0]?.error) return;
       const fresh = indexed.find(entry => entry.id === item.id);
       if (fresh) await readHistory(fresh);
@@ -131,7 +202,20 @@
 
   function compare(item: IndexedSource) {
     return perform('compare', async () => {
-      comparison = await localDataAPI.compare(item.id, before, after);
+      comparison = await auditRequest('Version comparison', displaySource(item), async () => {
+        if (!item.url) {
+          await checkLinkedFiles(item.id, [item.id]);
+          const previous = versions;
+          ({ versions } = await localDataAPI.history(item.id));
+          if (after === previous[0]?.version && versions[0].version > after) {
+            if (before === previous[1]?.version) before = versions[1].version;
+            after = versions[0].version;
+          }
+          await refreshLibrary();
+          viewedSource = indexed.find(entry => entry.id === item.id) || item;
+        }
+        return localDataAPI.compare(item.id, before, after);
+      }, comparisonFindings);
     });
   }
 
@@ -185,11 +269,43 @@
   function saveExcerpts() {
     if (!matches?.length) return;
     const title = view === 'source' ? `Saved excerpts from ${viewedSource?.title}` : `Search: ${searchedQuestion}`;
-    const text = [title, ...matches.map(item => [item.title, item.heading, item.text, item.url || `${item.label}, excerpt ${item.position}`].filter(Boolean).join('\n'))].join('\n\n');
+    const answer = view === 'search' ? searchResult?.answer?.text || searchResult?.note : '';
+    const text = [title, answer, ...matches.map(item => [item.title, item.heading, item.text, item.url || `${item.label}, excerpt ${item.position}`].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n');
     downloadText(text, 'webtograph-excerpts.txt');
   }
 
-  onMount(() => { void loadSources(); });
+  onMount(() => {
+    void loadSources();
+    let checking = false;
+    let mounted = true;
+    async function checkOpenFile() {
+      const item = viewedSource;
+      if (!item || item.url || view !== 'history' || busy || checking || document.hidden ||
+          (!item.id.startsWith('file:') && !connected.includes(item.id))) return;
+      checking = true;
+      try {
+        await checkLinkedFiles(item.id, [item.id], false);
+        const latest = (await localDataAPI.history(item.id)).versions;
+        if (!mounted || busy || view !== 'history' || viewedSource?.id !== item.id) return;
+        if (latest[0]?.version > versions[0]?.version) {
+          if (after === versions[0].version && (versions.length === 1 || before === versions[1].version)) {
+            await perform('history', () => readHistory(item));
+          } else {
+            versions = latest;
+            await refreshLibrary();
+            notice = `Version ${latest[0].version} is available in the comparison selectors.`;
+          }
+        }
+      } catch (cause) {
+        if (mounted && view === 'history' && viewedSource?.id === item.id) error = cause instanceof Error ? cause.message : 'Could not check the file for edits.';
+      } finally {
+        checking = false;
+      }
+    }
+    const timer = window.setInterval(checkOpenFile, 4000);
+    window.addEventListener('focus', checkOpenFile);
+    return () => { mounted = false; clearInterval(timer); window.removeEventListener('focus', checkOpenFile); };
+  });
 </script>
 
 {#if error}<p class="notice error" role="alert">{error}</p>{/if}
@@ -215,6 +331,7 @@
             <button type="button" class="source-link" aria-pressed={viewedSource?.id === item.id} disabled={!!busy}
               on:click={() => perform('browse', () => readSource(item))}>{item.title}</button>
             <small>{item.count} excerpts · version {item.version}</small>
+            {#if !item.url}<small>{displaySource(item)}</small>{/if}
           </li>
         {:else}
           <li>{busy === 'sources' ? 'Loading sources…' : indexed.length ? 'No sources match this filter.' : 'Imported pages and files appear here.'}</li>
@@ -231,9 +348,15 @@
         <button class="primary" disabled={!!busy || !website.trim()}>{busy === 'website' ? 'Reading website…' : 'Import website'}</button>
       </form>
       <form class="file-form" on:submit|preventDefault={upload}>
+        {#if canLinkFiles}
+          <button type="button" disabled={!!busy} on:click={() => linkFile()}>Link a local file</button>
+          <small>Link once to check saved edits during search and comparison.</small>
+        {/if}
+        <details open={!canLinkFiles}><summary>Import a one-time snapshot</summary>
         <label for="local-file">HTML, CSV, or TXT file · up to 2 MiB</label>
         <input id="local-file" type="file" accept=".html,.htm,.csv,.txt" bind:files disabled={!!busy} />
         <button disabled={!!busy || !files?.length}>{busy === 'upload' ? 'Importing…' : 'Import file'}</button>
+        </details>
       </form>
       {#if configured.length}
         <details>
@@ -260,20 +383,25 @@
       <h2 id="local-query-title">Ask the graph</h2>
       <button disabled={!!busy} on:click={showExample}>Try comparison example</button>
     </div>
-    <p>Find matching passages in your saved pages and files.</p>
+    <p>Ask about a saved source. Website questions also check relevant linked pages.</p>
     <form on:submit|preventDefault={search}>
       <label for="local-source">Source</label>
-      <select id="local-source" bind:value={source} disabled={!!busy || !indexed.length}>
+      <select id="local-source" bind:value={source} disabled={!!busy || !indexed.length}
+        on:change={() => { viewedSource = null; view = 'search'; matches = null; searchResult = null; }}>
         <option value="">All saved sources</option>
-        {#each indexed as item (item.id)}<option value={item.id}>{item.label}</option>{/each}
+        {#each indexed as item (item.id)}<option value={item.id}>{displaySource(item)}</option>{/each}
       </select>
       <label for="local-question">Question</label>
       <input id="local-question" type="search" maxlength="500" bind:value={question} placeholder="Which institute is organizing GATE 2027?" disabled={!!busy || !indexed.length} />
       <div class="actions">
-        <button class="primary" disabled={!!busy || !question.trim() || !indexed.length}>{busy === 'search' ? 'Searching…' : 'Search excerpts'}</button>
+        <button class="primary" disabled={!!busy || !question.trim() || !indexed.length}>{busy === 'search' ? 'Checking sources…' : 'Find answer'}</button>
         {#if source}<button type="button" disabled={!!busy || !question.trim()} on:click={saveQuestion}>Save question</button>{/if}
       </div>
       <small>Choose one source to save a question and check it when you compare versions.</small>
+      {#if view === 'search' && source && !viewedSource}
+        {@const selected = indexed.find(entry => entry.id === source)}
+        {#if selected && !selected.url}<button type="button" disabled={!!busy} on:click={() => perform('history', () => readHistory(selected))}>Compare versions</button>{/if}
+      {/if}
     </form>
 
     {#if !indexed.length && !busy}<p>Import a source to start searching.</p>{/if}
@@ -282,12 +410,16 @@
       {@const item = viewedSource}
       <div class="source-header">
         <h3>{item.title}</h3>
+        {#if !item.url}<small>{displaySource(item)}</small>{/if}
         <p>Version {item.version} · {item.count} excerpts{item.saved_at ? ' · Saved ' + versionDate(item.saved_at) : ''}</p>
         {#if item.url}<a href={item.url} target="_blank" rel="noreferrer">Open original website</a>{/if}
         <div class="actions">
           <button aria-pressed={view === 'source'} disabled={!!busy} on:click={() => perform('browse', () => readSource(item))}>Read excerpts</button>
           <button aria-pressed={view === 'history'} disabled={!!busy} on:click={() => perform('history', () => readHistory(item))}>Compare versions</button>
           {#if item.url}<button disabled={!!busy} on:click={() => refreshWebsite(item)}>{busy === 'refresh' ? 'Refreshing…' : 'Refresh website'}</button>{/if}
+          {#if canLinkFiles && item.id.startsWith('upload:') && !connected.includes(item.id)}
+            <button disabled={!!busy} on:click={() => linkFile(item)}>Link original file</button>
+          {/if}
         </div>
       </div>
       {#if savedQuestions.length}
@@ -308,7 +440,7 @@
       {@const item = viewedSource}
       <div class="history" aria-live="polite">
         {#if versions.length < 2}
-          <p>One version saved. {item.url ? 'Refresh the website' : 'Upload an updated file with the same name'} to save a new version when its content changes.</p>
+          <p>One version saved. {item.url ? 'Refresh the website to check for changes.' : item.id.startsWith('file:') || connected.includes(item.id) ? 'Save an edit to this file, then search or compare again. A change to extracted content creates the next version.' : canLinkFiles ? 'Choose Link original file once to check future edits automatically.' : 'This browser captured a snapshot. Link the original file in Chrome or Edge to track edits.'}</p>
         {:else}
           <form class="versions" on:submit|preventDefault={() => compare(item)}>
             <label>Earlier version
@@ -332,7 +464,21 @@
           <h3>{view === 'source' ? 'Saved excerpts' : 'Search results'}</h3>
           {#if matches.length}<button on:click={saveExcerpts}>Save excerpts</button>{/if}
         </div>
-        {#if view === 'search'}<p>{searchedQuestion}</p>{/if}
+        {#if view === 'search' && searchResult}
+          {#each searchResult.file_changes || [] as report}<FileDifference {report} />{/each}
+          <div class="answer">
+            <small>{searchedQuestion}</small>
+            {#if searchResult.answer}
+              {@const citation = searchResult.answer.citation}
+              <h3>Answer</h3><p>{searchResult.answer.text}</p>
+              {#if citation.url}<a href={citation.url} target="_blank" rel="noreferrer">{citation.origin === 'report' ? 'Download source report' : 'Open supporting page'}</a>
+              {:else}<small>{citation.label} · excerpt {citation.position}</small>{/if}
+              {#if citation.saved_at}<small>Saved {versionDate(citation.saved_at)}</small>{/if}
+            {:else}<h3>Most relevant search</h3><p>{searchResult.note}</p>{/if}
+            {#each searchResult.links as link}<a class="detail-link" href={link.url} target="_blank" rel="noreferrer">{link.label}</a>{/each}
+          </div>
+          {#if matches.length}<h3>Supporting excerpts</h3>{/if}
+        {/if}
         {#each matches as match}
           <article>
             {#if view === 'search'}<strong>{match.title}</strong>{/if}
@@ -390,6 +536,9 @@
   .notice { margin: 0 0 14px; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
   .error { color: #a02637; }
   .matches, .history { margin-top: 18px; }
+  .answer { background: var(--blue-soft); border-left: 3px solid var(--blue); padding: 12px 16px; margin: 10px 0 16px; overflow-wrap: anywhere; }
+  .answer p { color: var(--ink); margin: 5px 0; }
+  .answer small, .detail-link { display: block; }
   .result-heading { margin-bottom: 8px; }
   article { border-top: 1px solid var(--line); padding: 10px 0; }
   article p { color: var(--ink); margin: 5px 0; }

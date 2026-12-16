@@ -23,3 +23,4 @@ spacy
 langchain-huggingface
 langchain-neo4j
 httpx
+pypdf==6.21.4

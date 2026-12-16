@@ -10,6 +10,7 @@
   import LoadingSpinner from './lib/components/LoadingSpinner.svelte';
   import DriftWorkspace from './lib/components/DriftWorkspace.svelte';
   import LocalDataWorkspace from './lib/components/LocalDataWorkspace.svelte';
+  import ResearchResults from './lib/components/ResearchResults.svelte';
   type Page = 'drift' | 'legacy' | 'notes';
   let page: Page = 'legacy';
   let menuOpen = false;
@@ -62,10 +63,11 @@
         {/if}
       {:else}
         <div class="page-heading"><h1>Research notes</h1></div>
+        <ResearchResults />
         <div class="notes-grid">
           <article><Database size={23} /><h2>Local sources</h2><p>Neo4j stores the passages read from each source. Search shows matches from the latest saved version and links back to the page.</p></article>
           <article><BookOpen size={23} /><h2>Comparing versions</h2><p>A refresh saves a new version when the title, headings, or passages change. The comparison shows added and removed passages from two saved copies.</p></article>
-          <article><FileSearch size={23} /><h2>Web extraction audit</h2><p>The bundled fee example shows how moving columns can make an extraction rule read the wrong amount. The audit points back to the original table.</p><p>Method and results are in <code>docs/SEMANTIC_DRIFT.md</code>.</p></article>
+          <article><FileSearch size={23} /><h2>Web extraction audit</h2><p>Inspect the outcome and evidence from your latest source check. The Riverbend example shows how a column swap can make an extraction rule read the wrong fee.</p><p>Method and results are in <code>docs/SEMANTIC_DRIFT.md</code>.</p></article>
         </div>
       {/if}
     </main>

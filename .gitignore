@@ -43,3 +43,7 @@ src/frontend/*.log
 # Local verification tools and runtime output
 .tools/
 .runtime/
+
+# Conference submission files kept locally
+/docs/conference-paper/
+/docs/WebToGraph-IEEE-LaTeX.zip

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { EvidenceMatch, QuestionEvidence, SourceComparison } from '$lib/api/localData';
+  import DiffText from './DiffText.svelte';
 
   export let report: SourceComparison;
   export let downloadText: (text: string, filename: string) => void;
@@ -46,6 +47,9 @@
   </div>
 
   <section aria-label="Question evidence">
+    {#if report.added.count || report.removed.count || report.before_title !== report.after_title}
+      <p class="legend"><DiffText text="" parts={[{text: 'Removed wording', changed: true}]} removed /> · <DiffText text="" parts={[{text: 'Added wording', changed: true}]} /></p>
+    {/if}
     <h3>What changed for your questions?</h3>
     {#if report.questions.length}
       <p>Matching text changed for <strong>{changed} of {report.questions.length}</strong> questions. Each check compares up to {report.match_limit} keyword matches per version.</p>
@@ -58,8 +62,8 @@
                 <h4>{side.title}</h4>
                 {#each side.rows as row}
                   <blockquote class:modified={row.changed}>
-                    <small>Excerpt {row.position}{row.heading ? ` · ${row.heading}` : ''}</small>
-                    <p>{row.text}</p>
+                    <small>Excerpt {row.position}{#if row.heading} · <DiffText text={row.heading} parts={row.heading_diff} removed={side.title === 'Earlier version'} />{/if}</small>
+                    <p><DiffText text={row.text} parts={row.text_diff} removed={side.title === 'Earlier version'} /></p>
                   </blockquote>
                 {:else}<p>No matching passages.</p>{/each}
               </section>
@@ -72,17 +76,18 @@
     {/if}
   </section>
 
-  <details class="all-changes">
+  <details class="all-changes" open={report.source.id.startsWith('file:') || report.source.id.startsWith('upload:')}>
     <summary>All page changes · {report.added.count} added, {report.removed.count} removed</summary>
-    {#if report.before_title !== report.after_title}<p><strong>Title changed</strong> · {report.before_title} → {report.after_title}</p>{/if}
+    <p>Each passage is identified by its section heading and text. A wording change shows the earlier passage as removed and the later passage as added. Similar passages are paired to highlight the edited words.</p>
+    {#if report.before_title !== report.after_title}<p><strong>Title changed</strong> · <DiffText text={report.before_title} parts={report.title_diff?.[0]} removed /> → <DiffText text={report.after_title} parts={report.title_diff?.[1]} /></p>{/if}
     {#if report.added.count || report.removed.count}
       <div class="columns diff">
-        {#each [{ title: 'Added', change: report.added }, { title: 'Removed', change: report.removed }] as side}
+        {#each [{ title: 'Removed', change: report.removed }, { title: 'Added', change: report.added }] as side}
           <section class="quotes">
             <h4>{side.title} · {side.change.count}</h4>
             {#if side.change.count > side.change.excerpts.length}<p>Showing the first {side.change.excerpts.length} changes.</p>{/if}
             {#each side.change.excerpts as row}
-              <blockquote>{#if row.heading}<small>{row.heading}</small>{/if}<p>{row.text}</p></blockquote>
+              <blockquote>{#if row.heading}<small><DiffText text={row.heading} parts={row.heading_diff} removed={side.title === 'Removed'} /></small>{/if}<p><DiffText text={row.text} parts={row.text_diff} removed={side.title === 'Removed'} /></p></blockquote>
             {:else}<p>No excerpts {side.title.toLowerCase()}.</p>{/each}
           </section>
         {/each}

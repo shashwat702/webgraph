@@ -2,6 +2,8 @@
   import { onMount, tick } from 'svelte';
   import { ArrowRight, FileSearch } from 'lucide-svelte';
   import StatusBadge from './StatusBadge.svelte';
+  import LatestSourceAudit from './LatestSourceAudit.svelte';
+  import { latestAudit } from '$lib/stores/sourceAudit';
   import { amountText, driftAPI, fieldName } from '../api/drift';
   import type { Edge, EvidencePreview, History, Lookup, Probe, Revision, Snapshot } from '../api/drift';
 
@@ -104,14 +106,18 @@
 <section class="workspace" aria-label="Web extraction audit" aria-busy={busy}>
   <header class="intro">
     <div><h1>Web extraction audit</h1>
-      <p>See how a website edit can make a program read the wrong fee.</p></div>
-    {#if backend}<span class="storage">{backend === 'neo4j' ? 'Neo4j' : 'In-memory'} storage</span>{/if}
+      <p>Inspect the evidence behind your latest source operation.</p></div>
   </header>
 
+  <LatestSourceAudit />
+  <details class="demo" open={!$latestAudit}>
+    <summary>Riverbend admissions fees · worked example</summary>
+    <p>These three saved pages show how a layout change can attach the right number to the wrong fee. Follow the B.Tech CSE application fee through each revision.</p>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
   {#if catalog.length}
     <section class="card steps" aria-label="Bundled revisions">
-      <div><h2>Riverbend admissions fees</h2><p>Start with the original table. Then swap the columns or remove a heading and check what happens to the fees.</p></div>
+      <div><h2>Test the three revisions</h2><p>First find ₹1,200 under Application fee. Swap the columns and the old rule picks ₹3,500 from Counselling fee. Remove the application heading and the audit sends that fee for review. Click either amount to inspect the cell it came from.</p></div>
+      {#if backend}<small>Audit storage · {backend === 'neo4j' ? 'Neo4j' : 'In memory'}</small>{/if}
       <div class="actions">
         {#each catalog as item}
           {@const saved = history.find(entry => entry.revision === item.revision)}
@@ -256,18 +262,21 @@
   {:else if !busy && catalog.length}
     <p class="empty">No revision audited yet. Load the original fee table to begin.</p>
   {/if}
+  </details>
 </section>
 
 <style>
   .workspace { color:var(--ink); }
+  .demo { padding: 14px 16px; }
+  .demo > summary { font-size: 1rem; }
+  .demo > p { margin: 8px 0 14px; }
   .intro,.results-title { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
   .intro { margin-bottom:24px; }
   h1 { font-size:2rem; font-weight:650; letter-spacing:-.035em; }
   h2 { font-size:1.16rem; font-weight:650; }
   h3 { font-size:.92rem; font-weight:650; margin-top:14px; }
-  p,.storage { color:var(--ink-muted); font-size:.9rem; }
+  p { color:var(--ink-muted); font-size:.9rem; }
   .intro p { margin-top:5px; }
-  .storage { padding:.4rem .7rem; border-radius:6px; background:#e9eff7; }
   .card,.table-frame,.tallies>div { padding:18px; background:white; border:1px solid var(--line); border-radius:12px; min-width:0; }
   .steps { background:var(--surface-soft); margin-bottom:16px; }
   .actions,.tallies { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }

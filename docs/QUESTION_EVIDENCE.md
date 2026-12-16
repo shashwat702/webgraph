@@ -14,10 +14,13 @@ shows two passages added and two removed. Open the evidence for each question:
 matching passages with their locations, and the page differences shown in the
 app. The example uses built-in text and leaves the source library untouched.
 
-To try the same workflow with your own data, import a page or file, choose it in
-the **Source** dropdown, enter a question, and select **Save question**. Refresh
-the page or reimport a file with the same name. Open **Compare versions**, pick
-two copies, and see which passages changed for each saved question.
+To try the same workflow with your own data, select a source, enter a question,
+and choose **Save question**. Use **Refresh website** to capture a new snapshot
+of a public page. For an imported project file or a linked local file, save your
+edit on disk and open **Compare versions** to check it automatically. To track
+an existing uploaded snapshot in Chrome or Edge, select it and choose **Link
+original file** once. The comparison highlights removed and added wording.
+**Web extraction audit** shows the last operation and the evidence behind it.
 
 ## Related work
 

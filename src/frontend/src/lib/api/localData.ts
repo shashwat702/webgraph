@@ -24,6 +24,8 @@ export interface ImportResult {
 }
 
 export interface Excerpt {
+  origin?: 'website' | 'report';
+  saved_at?: string;
   source_id: string;
   title: string;
   url: string | null;
@@ -35,9 +37,20 @@ export interface Excerpt {
 
 interface ImportResponse { results: ImportResult[]; indexed: IndexedSource[] }
 export interface SourceVersion { version: number; title: string; count: number; saved_at: string | null }
-interface ChangeSummary { count: number; excerpts: Pick<Excerpt, 'heading' | 'text'>[] }
+export type DiffParts = {text: string; changed: boolean}[];
+interface MarkedPassage extends Pick<Excerpt, 'heading' | 'text'> {heading_diff?: DiffParts; text_diff?: DiffParts}
+interface ChangeSummary { count: number; excerpts: MarkedPassage[] }
 export interface SavedQuestion { key: string; question: string }
-export interface EvidenceMatch extends Pick<Excerpt, 'position' | 'heading' | 'text'> { changed: boolean }
+export interface EvidenceMatch extends MarkedPassage { position: number; changed: boolean }
+export interface SearchResult {
+  file_changes?: SourceComparison[];
+  answer: {text: string; citation: Excerpt; check?: string} | null;
+  checks?: string[];
+  searched_url?: string | null;
+  matches: Excerpt[];
+  links: {label: string; url: string}[];
+  note?: string;
+}
 export interface QuestionEvidence {
   question: string;
   outcome: 'text_changed' | 'same_matches' | 'ranking_changed' | 'no_matches';
@@ -50,6 +63,7 @@ export interface SourceComparison {
   before_title: string;
   after_title: string;
   reordered_only: boolean;
+  title_diff?: [DiffParts, DiffParts];
   source: { id: string; label: string; url: string | null };
   before: Omit<SourceVersion, 'count'>;
   after: Omit<SourceVersion, 'count'>;
@@ -77,7 +91,9 @@ export const localDataAPI = {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url })
   }),
   refresh: (source: string) => request<ImportResponse>(`/refresh?${new URLSearchParams({ source_id: source })}`, { method: 'POST' }),
-  upload: (file: File) => request<ImportResponse>(`/upload?${new URLSearchParams({ filename: file.name })}`, {
+  upload: (file: File, copyId?: string) => request<ImportResponse>(`/upload?${new URLSearchParams({
+    filename: file.name, ...(copyId ? { copy_id: copyId } : {})
+  })}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/octet-stream' },
     body: file
@@ -85,7 +101,7 @@ export const localDataAPI = {
   search: (question: string, source: string) => {
     const params = new URLSearchParams({ question });
     if (source) params.set('source_id', source);
-    return request<{ matches: Excerpt[] }>(`/search?${params}`);
+    return request<SearchResult>(`/search?${params}`);
   },
   browse: (source: string, offset: number, limit: number) => request<{ matches: Excerpt[]; total: number }>(
     `/excerpts?${new URLSearchParams({ source_id: source, offset: String(offset), limit: String(limit) })}`
